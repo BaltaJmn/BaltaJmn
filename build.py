@@ -143,7 +143,9 @@ footer {{ margin-top: 40px; font-size: .9em; }}
 <body>
 <h1>Apps by BaltaJmn</h1>
 <p class="lede">Small, focused apps for iPhone and Android, made by an independent developer in Spain.</p>
-{section('iPhone and Android', [a for a in APPS if a[3] and a[4]])}{section('iPhone', [a for a in APPS if a[3] and not a[4]])}{section('Android', [a for a in APPS if a[4] and not a[3]])}<footer>Made by Baltasar Jimenez Rincon, Spain. <a href="https://github.com/BaltaJmn">GitHub</a></footer>
+{section('iPhone and Android', [a for a in APPS if a[3] and a[4]])}{section('iPhone', [a for a in APPS if a[3] and not a[4]])}{section('Android', [a for a in APPS if a[4] and not a[3]])}<h2>Also by me</h2>
+<p><a href="https://tftguides.net/">TFT Guides</a>: Teamfight Tactics guides with every meta comp ranked, plus boards, items, levels and augments, in six languages.</p>
+<footer>Made by Baltasar Jimenez Rincon, Spain. <a href="https://github.com/BaltaJmn">GitHub</a></footer>
 </body>
 </html>
 '''
@@ -158,6 +160,8 @@ Independent app developer in Spain. Small, focused apps for iPhone and Android.
 All apps: [baltajmn.dev]({SITE})
 
 {rows}
+
+Also by me: [TFT Guides](https://tftguides.net/), Teamfight Tactics comp guides in six languages.
 '''
 
 
@@ -169,6 +173,7 @@ def test():
     assert p.count('<li>') == len(APPS) and '&amp;ct=web-hub&amp;mt=8' in p and 'ct=github' not in p
     r = readme()
     assert r.count('\n- **') == len(APPS) and 'ct=web-hub' not in r
+    assert 'href="https://tftguides.net/"' in p and 'tftguides.net' in r
     assert all(ord(c) < 128 for c in p + r), 'ASCII only'
     print('test ok')
 
