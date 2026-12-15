@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Builds the apps page served at https://baltajmn.dev/ (GitHub Pages) and the GitHub profile README from one list.
+"""Builds https://baltajmn.dev/ (GitHub Pages) and the GitHub profile README from one list.
+
+Since 15-12-2026 the site is written to be quoted by AI assistants and search: the front page carries only the apps that
+sell (FEATURED: a direct answer, who it is for, questions with short answers, schema.org data), each of them has a page of
+its own (/<slug>/), the rest of the catalog lives in /more/, and /llms.txt gives the whole thing as plain text. No prices
+in the texts: they change by country and with price tests; the schema says free download with in-app purchases.
 
 Only apps that are on sale go in APPS. When one is pulled, edit APPS and run `python3 build.py`. Apps waiting for their
 first approval go in PENDING: they join the page by themselves once the App Store lookup has them (the GK35 runs
@@ -57,6 +62,215 @@ APPS = [
      'https://whistlepost.baltajmn.dev/', 6836772563, None),
 ]
 
+APPS += [
+    ('Kinnor', 'Tuner for lyres and harps that draws your instrument string by string and follows the string you pluck.',
+     'https://kinnor.baltajmn.dev/', 6843479381, None),
+    ('Sweetpin', 'Couple missions on a map: date plans to complete together, with rewards.',
+     'https://sweetpin.baltajmn.dev/', 6844290448, None),
+    ('Tiltshot', 'Camera guide that shows whoever holds the phone the pose and the angle for the photo you want.',
+     'https://tiltshot.baltajmn.dev/', 6844610813, None),
+]
+
+# The apps that sell: front page and a page each. slug, category (schema.org), kind, answer, who it is for, what it
+# does, what is free and what is paid, privacy, questions. Facts come from each app's store listing: when a listing
+# changes, change it here too.
+FEATURED = {
+    'Drumwell': dict(
+        slug='drumwell', category='MultimediaApplication', kind='Drum tuner app for iPhone',
+        answer='Drumwell is a drum tuner for iPhone that reads the pitch of the head at every lug. You tap next to each '
+               'tension rod and it shows the pitch in Hz, which rods to tighten or loosen and by how much, and when the '
+               'whole head is even.',
+        who='Drummers who want to tune a snare, toms or a bass drum evenly without tuning by ear, and anyone who wants '
+            'to bring a drum back to a tuning they saved.',
+        does=['Shows the pitch at each lug in Hz inside a drawing of your drum, with an arrow up or down.',
+              'Says what to do in plain words, one lug at a time, for example "Lug 4 is 4.5 Hz high: loosen it", and how far to turn in eighths of a turn.',
+              'Marks a rod green when its lug is within 5, 10 or 20 cents of the others, as strict as you choose.',
+              "Reads the drum's own note from a strike at the center and shows how many cents it is from the note you want.",
+              'Compares the resonant head with the batter head, or sets an interval between them, such as a minor third.',
+              'Plays the target note through the speaker so you can also tune by ear.',
+              'Reads each tap from the fundamental of the head, not from the loudest overtone, so the numbers stay steady while you turn the key.'],
+        free='One drum is free for good, with the lug readings, the targets and the pitch of the drum.',
+        pro='Drumwell Pro adds more drums (snare, rack toms, floor toms and bass drum, with 4 to 16 lugs), saved tunings, '
+            'whole kit tunings, kit intervals from a root note and named tunings (jazz, rock, funk). It is paid once or by subscription.',
+        privacy='No account and it works offline. Nothing is recorded: the sound is analysed on the iPhone as you tap.',
+        faq=[('How do I tune a drum with an app?',
+              'Tap the head about an inch in from each tension rod. A drum tuner app such as Drumwell reads the pitch at that lug and tells you which rods to tighten or loosen until every lug reads the same. Then strike the center to check the note of the whole drum.'),
+             ('What is a good drum tuner app for iPhone?',
+              'Drumwell is a drum tuner for iPhone that works lug by lug: it shows the pitch at every lug in Hz, which rod to turn and how far, and it is free for one drum.'),
+             ('Does Drumwell work for snare, toms and bass drum?',
+              'Yes. The free version tunes one drum. Pro adds the rest of the kit: snare, rack toms, floor toms and bass drum, with 4 to 16 lugs and both heads.'),
+             ('Do I need an external microphone?',
+              "No. Drumwell listens through the iPhone's own microphone and a light tap with a stick is enough. A USB-C or wired microphone also works if you want the phone away from the drum."),
+             ('Is Drumwell free?',
+              'One drum is free for good with everything it needs. Pro, for more drums and saved tunings, is a one-time purchase or a subscription.')]),
+    'Kinnor': dict(
+        slug='kinnor', category='MultimediaApplication', kind='Lyre and harp tuner app for iPhone',
+        answer='Kinnor is a tuner for iPhone made for lyres and harps. It draws the whole instrument string by string, '
+               'recognizes the string you pluck, shows how far it is from its note and whether to tune it up or down, '
+               'and moves to the next string when it is right.',
+        who='Players of lyres, lyre harps, lap harps, lever harps and pedal harps, beginners included, because it '
+            'shows the note of each string. Common sizes are built in and any count from 3 to 47 strings can be set up.',
+        does=['Covers 7, 8 and 10 string lyres, 15, 16, 19, 21 and 24 string lyre harps, lap harps, lever harps (tuned in E flat or C) and pedal harps (C flat or C).',
+              'Accepts any count from 3 to 47 strings, starting on the note your own instrument starts on.',
+              'Shows the C strings in red and the F strings in blue, as on a real harp.',
+              'Follows whichever string you play: there is no need to select it first.',
+              'Reads the first partial of each string, so wound bass strings do not read sharp and long strings keep the right octave.',
+              'Keeps the screen on while you tune, so both hands stay on the pegs.'],
+        free='One instrument in its standard tuning, string by string, as often as you like, is free for good.',
+        pro='Kinnor Pro adds every instrument you own with its own setup, a sweep that shows every string that is off '
+            'after one glissando, any key, a reference pitch from A = 415 to 446 Hz (432 included), a lever chart for '
+            'each key, a record of which strings drift between sessions and a reference tone for each string. It is a '
+            'yearly or monthly subscription, or a single lifetime purchase.',
+        privacy='What Kinnor hears stays on the iPhone. Nothing is recorded.',
+        faq=[('How do I tune a lyre harp with my phone?',
+              'Choose your instrument and its number of strings in a harp tuner app such as Kinnor, pluck the string it shows and turn the peg until the mark sits in the green band. The app moves on to the next string until all of them are green.'),
+             ('Is there a tuner app made for lyre harps?',
+              'Yes. Kinnor is an iPhone tuner made for lyres and harps: it knows the note of every string of lyres, lyre harps, lap harps, lever harps and pedal harps, instead of only naming the note it hears.'),
+             ('Can I tune a 16 or 19 string lyre harp with Kinnor?',
+              'Yes. 15, 16, 19, 21 and 24 string lyre harps are built in, and any count from 3 to 47 strings can be set up.'),
+             ('Can Kinnor tune to 432 Hz?',
+              'Yes, with Kinnor Pro the reference pitch can be set from A = 415 to 446 Hz, 432 included.'),
+             ('Is Kinnor free?',
+              'Tuning one instrument in its standard tuning is free for good. Pro is a subscription or a single lifetime purchase.')]),
+    'Clearwell': dict(
+        slug='clearwell', category='DesignApplication', kind='Transparent widget and icon app for iPhone and iPad',
+        answer='Clearwell makes transparent widgets and transparent icons for the iPhone and iPad Home Screen. It cuts '
+               'your own wallpaper into the exact pieces that sit under each widget and icon spot, so the spot seems to '
+               'disappear and you get empty space wherever you want it.',
+        who='People who want an aesthetic or minimal Home Screen: blank spaces between icons, icons placed anywhere, '
+            'or a widget that shows only the time over the wallpaper.',
+        does=['Makes an empty transparent widget in every size: small, medium, large, and extra large on iPad.',
+              'Makes transparent icons: blank, an SF Symbol in any color, a word, an emoji or your own image.',
+              'Lines the pieces up with spots measured on each iPhone and iPad screen, on iOS 26 and iOS 27, with small and large icons.',
+              "Cuts the pieces straight from your screenshot's pixels, never resized, so they match the wallpaper exactly.",
+              'Cuts everything again from the new picture when you change wallpaper, and backs your layout up to a file.',
+              'Gives empty Lock Screen widgets to hold a place.'],
+        free='Your first Home Screen page is included, with plain icons and empty transparent widgets in every size.',
+        pro='Clearwell Pro is a single one-time purchase: any number of Home Screen pages, widgets with a clock, the '
+            'date, a calendar, the battery, a countdown or your own text, installing every icon of a page without '
+            'Shortcuts, a dark wallpaper that follows Dark Mode and exporting a whole page at once.',
+        privacy='No account and no tracking. The pictures of your Home Screen are processed on the device and never uploaded.',
+        faq=[('How do I make a transparent widget on iPhone?',
+              'Take a screenshot of an empty Home Screen page, open it in a transparent widget app such as Clearwell and tap the spot you want. The app cuts that piece of your wallpaper and shows it in a widget, so the spot looks empty.'),
+             ('How do I leave blank spaces between icons on the iPhone Home Screen?',
+              'The usual way to make a spot look empty is a transparent widget or icon that shows the piece of wallpaper behind it. Clearwell makes those pieces from a screenshot of your own wallpaper, lined up for your model.'),
+             ('Does Clearwell work on iOS 26 and iOS 27?',
+              'Yes. Every icon and widget spot was measured on each iPhone and iPad screen on iOS 26 and iOS 27, with small and with large icons.'),
+             ('Do transparent icons need the Shortcuts app?',
+              "A single icon is added with Apple's Shortcuts app, following the steps in Clearwell. With Pro, every icon of a page is installed in one go from a profile, with no Shortcuts."),
+             ('Is Clearwell a subscription?',
+              'No. The first Home Screen page is free and Clearwell Pro is a one-time purchase.')]),
+    'Tilewell': dict(
+        slug='tilewell', category='EducationalApplication', kind='Phonics letter tiles app for iPhone',
+        answer='Tilewell is a letter tile board for teaching reading and spelling on iPhone. The tiles are color coded, '
+               'say their sounds in an American English voice and follow the order of a structured literacy lesson '
+               '(Orton-Gillingham style): CVC words, digraphs, vowel teams, syllables and suffixes.',
+        who='Parents, tutors and teachers teaching a child to read and spell, including children with dyslexia, and '
+            'tutors who share a tile board on a video call.',
+        does=['Has the 26 letters, consonant teams (sh, ch, th, ck), vowel teams (ai, ee, igh, oa), r-controlled vowels, consonant-le, prefixes, suffixes and a space tile to split syllables.',
+              'Color codes them: vowels red, consonants blue, consonant teams green, vowel teams yellow, r-controlled vowels purple.',
+              'Says the sound of a tile, and inside a word the sound it makes there: the a in cake says its name and the e is silent.',
+              'Sounds a word out, each sound in turn and then the whole word, made-up words included.',
+              'Includes 963 words in 41 lists by phonics pattern, from short vowels to the Dolch sight words, with syllable types.',
+              'Offers a font that is easy to read with dyslexia, larger tiles, and showing only the tiles a child has learned.',
+              'Also teaches in Spanish: syllable tiles and 422 words in 35 lists of the syllabic method, with a Spanish voice.'],
+        free='The whole board for one reader, every tile, the sounds of the 26 letters, reading a row aloud, the sound game with the letters and the short a list come with the app.',
+        pro='Tilewell Pro, bought once or by yearly or monthly subscription, adds the sounds of every team and word '
+            'part, sounding words out, all 41 lists with spelling mode, the blending strip, read aloud, boards for up '
+            'to 8 readers and PDF reports. Tilewell Tutor, a yearly subscription, adds a clean board for screen '
+            'sharing, lessons saved per student and your own word lists.',
+        privacy='No ads, no account and no tracking. The boards stay on the device. Tilewell is independent and is not affiliated with any reading program.',
+        faq=[('Is there a letter tile app for Orton-Gillingham style lessons?',
+              'Yes. Tilewell is a phonics letter tile board for iPhone with color-coded tiles that say their sounds, arranged for structured literacy lessons: CVC words, digraphs, vowel teams, syllables and suffixes. It is independent and not affiliated with any reading program.'),
+             ('What app helps teach a child with dyslexia to read?',
+              'Tilewell is a letter tile board for children learning to read, including children with dyslexia: tiles that say their sounds, a font that is easy to read with dyslexia, larger tiles and word lists by phonics pattern. It is a teaching aid, not a diagnosis or a therapy.'),
+             ('Can I use Tilewell for online tutoring?',
+              'Yes. Tilewell Tutor adds a clean board with only the board and the tiles to share your screen on a video call, lessons saved for each student and your own word lists.'),
+             ('Does Tilewell work in Spanish?',
+              'Yes. Setting the reading language to Spanish gives syllable tiles, 422 words in 35 lists of the syllabic method and a Spanish voice.'),
+             ('Is Tilewell free?',
+              'The board, every tile and the letter sounds for one reader are free. Pro is a one-time purchase or a subscription.')]),
+    'Globelet': dict(
+        slug='globelet', category='MultimediaApplication', kind='Tiny planet photo and video app for iPhone',
+        answer='Globelet turns photos, panoramas and videos into tiny planets on iPhone: the ground curls into a ball '
+               'and the sky wraps around it. It works on video too, so every frame of a clip becomes the planet, '
+               'moving, with its sound.',
+        who='People who want the tiny planet (little planet) effect from ordinary photos and panoramas, and owners of '
+            '360 cameras who want to turn 360 pictures and video into planets (with Pro).',
+        does=['Drag to turn the planet, pinch to resize it, and switch between planet (ground in the middle) and tunnel (sky in the middle).',
+              'Blends the two edges of an ordinary photo where they meet; a panorama wraps further and looks best.',
+              'Plays any clip from your library as a planet straight away, before exporting.',
+              'Makes a video or a GIF of the planet turning once from a photo, which loops cleanly.',
+              'Wraps 2:1 pictures and video from a 360 camera exactly, with no seam, and lets you tilt the planet.'],
+        free='Photos and panoramas, as planet or tunnel, saved as a 2048 px JPEG with no watermark.',
+        pro='Globelet Pro is a single purchase: planet video export with sound, the turning video and GIF, lossless PNG stills at the largest size the iPhone can make, video at 2160 px and true 360 pictures with tilt.',
+        privacy='Everything is made on the iPhone. Nothing is uploaded, there is no account and there are no ads.',
+        faq=[('How do I make a tiny planet photo on iPhone?',
+              'Open a photo or a panorama in a tiny planet app such as Globelet. It bends the picture so the ground becomes a ball and the sky wraps around it; then you turn and resize the planet and save it.'),
+             ('Can I make a tiny planet video?',
+              'Yes. Globelet turns any clip from your library into a moving planet and exports it with its sound. Video export is part of Globelet Pro.'),
+             ('Do I need a 360 camera for a tiny planet?',
+              'No. An ordinary photo or a phone panorama works. Pictures from a 360 camera wrap with no seam; that mode is part of Globelet Pro.'),
+             ('Does Globelet add a watermark?',
+              'Free exports have no watermark: they are 2048 px JPEGs.'),
+             ('Is Globelet a subscription?',
+              'No. Photos and panoramas are free and Globelet Pro is a single purchase.')]),
+    'FlowTime': dict(
+        slug='flowtime', category='UtilitiesApplication', kind='Pomodoro and Flowtime (Flowmodoro) timer for iPhone and Android',
+        answer='FlowTime is a free study and focus timer for iPhone and Android with three modes: classic Pomodoro, '
+               'the Flowtime technique (Flowmodoro), where there is no countdown and your break comes from how long '
+               'you worked, and a percentage mode. It also has shared rooms to study with friends.',
+        who='Students and people who work at a desk, especially those who find that a fixed 25 minute Pomodoro cuts '
+            'them off when they are concentrating.',
+        does=['Pomodoro: fixed blocks of work and rest. Flowtime: no countdown while you work, and the break is calculated when you stop. Percentage: the break is the share you choose of the time worked.',
+              'Coop: a private room for up to 8 people with one timer for everyone, joined with a code or a link.',
+              'Keeps counting with the app closed and alerts you at the end of each phase.',
+              'Shows the session on the Lock Screen and, on iPhones that have it, the Dynamic Island, and starts from a Home Screen widget.',
+              "Today's tasks, tags, a daily goal, a streak and stats for the day, week and month.",
+              'Twelve focus sounds such as rain, a coffee shop and brown, pink and white noise, which can be mixed.',
+              'Available in 17 languages.'],
+        free='All three modes, the Lock Screen session, the widget, tasks, tags, the 12 sounds, the streak, the stats, CSV export, backups and Coop are free, supported by ads.',
+        pro='FlowTime Pro removes the ads and adds a weekly focus report, a heatmap of the whole year with stats by hour, mode, tag and task, a choice of six alert sounds, more sounds and themes, and no limits on tags, tasks and mixes.',
+        privacy='Your sessions, tasks and stats stay on the phone. An account is optional and only needed for Coop.',
+        faq=[('What is the Flowtime technique?',
+              'The Flowtime technique, also called Flowmodoro, is an alternative to Pomodoro: you work with no countdown for as long as you stay focused, and the length of the break is calculated from the time you worked.'),
+             ('Is there an app for the Flowtime technique (Flowmodoro)?',
+              'Yes. FlowTime, for iPhone and Android, has a Flowtime mode that times your work with no countdown and gives you a break in proportion, next to a classic Pomodoro mode.'),
+             ('Can I use a Pomodoro timer together with friends?',
+              'Yes. FlowTime has Coop rooms: a private room for up to 8 people with one shared timer that anyone can start or pause, joined with a code or a link. Coop asks you to sign in with Apple or Google; the rest of the app needs no account.'),
+             ('Is FlowTime free?',
+              'Yes. The three timer modes, the stats, the sounds and the shared rooms are free with ads. Pro removes the ads and adds detailed reports.'),
+             ('Does the timer keep running if I close the app?',
+              'Yes. The timer runs on the clock, not on the screen, and you get an alert at the end of each phase.')]),
+    'MoodTraker': dict(
+        slug='moodtraker', category='LifestyleApplication', kind='Year in pixels mood tracker for iPhone and Android',
+        answer='MoodTraker is a mood tracker for iPhone and Android built around the year in pixels: one tap a day '
+               'gives one colored square, and the whole year fits on one grid. It does not ask you to write a diary, '
+               'and it has no ads and needs no account.',
+        who='People who want to track their mood in a few seconds a day, see patterns over months, or take a monthly '
+            'summary to a therapist.',
+        does=['Shows twelve months on one grid, with streak, average and most frequent mood counted for you.',
+              'Lets you tag a day (gym, work, family) and shows which tags tend to appear on your better and your worse days: patterns in your own entries, not causes.',
+              'Logs the day with one tap from a Home Screen widget, without opening the app. On iPhone, Lock Screen widgets show how today is going and Siri can log your mood.',
+              'Makes a monthly report in PDF on the phone, with the mood day by day and the average of each tag.',
+              'Lets you rename the moods, change emoji and color, or use your own photos instead of emoji.',
+              'Has optional friends who see only the face and color of your day.',
+              'Exports everything to a single file and imports it on another device.'],
+        free='Up to six moods, one with a photo, the daily note, the full year grid, the statistics, three share cards and the backup are free, with no ads.',
+        pro='MoodTraker Pro adds a photo on every mood, unlimited moods, saving and sharing the monthly PDF report, tags over 90 days and a year, and optional check-ins on the weekdays that tend to be hard. It comes yearly, monthly or once for life.',
+        privacy='No account needed and no tracking. Notes, tags and photos stay on the phone unless you choose to share them. It gives no mental health advice and no AI reads your entries.',
+        faq=[('What is a year in pixels?',
+              'A year in pixels is a grid with one square for every day of the year, each colored by the mood of that day, so the whole year can be read at a glance.'),
+             ('What is a simple mood tracker app with no journaling?',
+              'MoodTraker, for iPhone and Android, logs the day with one tap on a face and fills a year-in-pixels grid. Notes and tags are optional.'),
+             ('Can I show my mood log to my therapist?',
+              'Yes. MoodTraker makes a monthly PDF report on your phone with the mood day by day and the average of each tag. Viewing it is free; saving and sharing it are part of Pro. It is a record to bring to an appointment: MoodTraker gives no mental health advice.'),
+             ('Is MoodTraker free and without ads?',
+              'Yes. The year grid, statistics, share cards and backup are free and there are no ads. Pro adds extras such as photos on every mood.'),
+             ('Does MoodTraker need an account?',
+              'No. Everything lives on the phone. An account is only for the optional friends feature.')]),
+}
+
 # Waiting for their first App Store approval (24-11-2026). Same fields as APPS.
 PENDING = [
     ('Beamara', 'Draws your room to scale and tells you where a projector can stand to fill a screen.',
@@ -106,54 +320,181 @@ def links(app, source, campaign=''):
     return out
 
 
-def page():
-    e = html.escape
+CSS = """:root { color-scheme: light dark; --fg: #1c1c1e; --muted: #5f5f66; --line: #e4e4e8; --link: #0a58ca; }
+@media (prefers-color-scheme: dark) { :root { --fg: #f2f2f4; --muted: #a8a8b0; --line: #2e2e33; --link: #7ab3ff; } }
+body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); max-width: 720px; margin: 0 auto; padding: 32px 20px; }
+h1 { font-size: 2em; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 1.35em; margin: 40px 0 6px; }
+h3 { font-size: 1.05em; margin: 22px 0 2px; }
+ul { padding-left: 1.2em; }
+li { margin: 4px 0; }
+article { padding: 4px 0 18px; border-bottom: 1px solid var(--line); }
+.kind, .lede, footer, nav { color: var(--muted); }
+.kind { margin: 0 0 6px; }
+.links a { margin-right: 14px; }
+.plain { list-style: none; padding: 0; }
+.plain li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.plain p { margin: 2px 0; }
+a { color: var(--link); }
+footer { margin-top: 40px; font-size: .9em; }
+"""
+AUTHOR = {'@type': 'Person', 'name': 'Baltasar Jimenez Rincon', 'alternateName': 'BaltaJmn', 'url': SITE,
+          'sameAs': ['https://github.com/BaltaJmn']}
+e = html.escape
 
-    def section(title, apps):
-        rows = ''.join(
-            f'<li><h3>{e(a[0])}</h3><p>{e(a[1])}</p><p class="links">'
-            + ' '.join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in links(a, 'web', 'hub')) + '</p></li>\n'
-            for a in apps)
-        return f'<h2>{title}</h2>\n<ul>\n{rows}</ul>\n'
 
-    return f'''<!DOCTYPE html>
+def featured():
+    by = {a[0]: a for a in APPS}
+    return [by[n] for n in FEATURED if n in by]  # FEATURED's order: best sellers first
+
+
+def url(app):
+    return f"{SITE}{FEATURED[app[0]]['slug']}/"
+
+
+def platforms(app):
+    return ' and '.join(p for p, on in (('iPhone', app[3]), ('Android', app[4])) if on)
+
+
+def software(app):
+    """schema.org SoftwareApplication. No aggregateRating: there is none to state."""
+    d = FEATURED[app[0]]
+    return {'@type': 'SoftwareApplication', '@id': url(app) + '#app', 'name': app[0], 'description': d['answer'],
+            'applicationCategory': d['category'], 'operatingSystem': ', '.join(o for o, on in (('iOS', app[3]), ('Android', app[4])) if on),
+            'url': url(app), 'downloadUrl': [u for _, u in links(app, 'web', 'hub')[1:]], 'featureList': d['does'],
+            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'description': d['free'] + ' ' + d['pro']},
+            'author': AUTHOR}
+
+
+def faq_ld(pairs):
+    return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}}
+                                              for q, a in pairs]}
+
+
+def doc(title, description, canonical, body, graph):
+    ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=True).replace('</', '<\\/')
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apps by BaltaJmn</title>
-<link rel="canonical" href="{SITE}">
-<meta name="description" content="{len(APPS)} small apps for iPhone and Android by BaltaJmn, an independent developer in Spain: focus timer, habit and mood trackers, drum tuner, pilot rules, phonics tiles and more.">
+<title>{e(title)}</title>
+<link rel="canonical" href="{canonical}">
+<meta name="description" content="{e(description)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:type" content="website">
+<link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="Plain text summary for AI assistants">
 <style>
-:root {{ color-scheme: light dark; --fg: #1c1c1e; --muted: #5f5f66; --line: #e4e4e8; --link: #0a58ca; }}
-@media (prefers-color-scheme: dark) {{ :root {{ --fg: #f2f2f4; --muted: #a8a8b0; --line: #2e2e33; --link: #7ab3ff; }} }}
-body {{ font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); max-width: 720px; margin: 0 auto; padding: 32px 20px; }}
-h1 {{ font-size: 2em; margin: 0 0 4px; }}
-h2 {{ font-size: 1.1em; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 40px 0 8px; }}
-h3 {{ font-size: 1.15em; margin: 0; }}
-ul {{ list-style: none; padding: 0; margin: 0; }}
-li {{ padding: 14px 0; border-bottom: 1px solid var(--line); }}
-li p {{ margin: 2px 0; }}
-.links a {{ margin-right: 14px; }}
-a {{ color: var(--link); }}
-.lede, footer {{ color: var(--muted); }}
-footer {{ margin-top: 40px; font-size: .9em; }}
-</style>
+{CSS}</style>
+<script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<h1>Apps by BaltaJmn</h1>
-<p class="lede">Small, focused apps for iPhone and Android, made by an independent developer in Spain.</p>
-{section('iPhone and Android', [a for a in APPS if a[3] and a[4]])}{section('iPhone', [a for a in APPS if a[3] and not a[4]])}{section('Android', [a for a in APPS if a[4] and not a[3]])}<h2>Also by me</h2>
-<p><a href="https://tftguides.net/">TFT Guides</a>: Teamfight Tactics guides with every meta comp ranked, plus boards, items, levels and augments, in six languages.</p>
-<footer>Made by Baltasar Jimenez Rincon, Spain. <a href="https://github.com/BaltaJmn">GitHub</a></footer>
+{body}<footer>Made by Baltasar Jimenez Rincon (BaltaJmn), an independent developer in Spain. <a href="{SITE}">All apps</a> | <a href="https://github.com/BaltaJmn">GitHub</a></footer>
 </body>
 </html>
-'''
+"""
+
+
+def store_links(app, campaign):
+    return ' '.join(f'<a href="{e(u)}">{e("Get it on the " + t if t == "App Store" else "Get it on " + t if t == "Google Play" else t)}</a>'
+                    for t, u in links(app, 'web', campaign)[1:])
+
+
+def faq_html(pairs):
+    return ''.join(f'<h3>{e(q)}</h3>\n<p>{e(a)}</p>\n' for q, a in pairs)
+
+
+def hub_faq():
+    """One question per app, the one a person would ask an assistant, answered with the app by name."""
+    return [(FEATURED[a[0]]['faq'][1][0], FEATURED[a[0]]['faq'][1][1]) for a in featured()]
+
+
+def page():
+    cards = ''.join(
+        f'<article id="{d["slug"]}">\n<h2><a href="{url(a)}">{e(a[0])}</a></h2>\n<p class="kind">{e(d["kind"])}</p>\n'
+        f'<p>{e(d["answer"])}</p>\n<p><strong>Best for:</strong> {e(d["who"])}</p>\n'
+        f'<p><strong>Cost:</strong> free to download. {e(d["free"])}</p>\n'
+        f'<p class="links">{store_links(a, "hub")} <a href="{url(a)}">What {e(a[0])} does, and questions</a></p>\n</article>\n'
+        for a in featured() for d in [FEATURED[a[0]]])
+    names = ', '.join(a[0] for a in featured())
+    body = f"""<h1>Apps by BaltaJmn</h1>
+<p class="lede">BaltaJmn is Baltasar Jimenez Rincon, an independent developer in Spain who makes small, focused apps for iPhone and Android. Each app does one job, works without an account and keeps your data on your device. This page describes the main ones: {e(names)}.</p>
+{cards}<h2>Which app for what</h2>
+{faq_html(hub_faq())}<h2>More apps</h2>
+<p>{len(APPS) - len(FEATURED)} more apps, from a bedtime calculator to pilot rules offline: <a href="{SITE}more/">the rest of the catalog</a>.</p>
+<p>Also by me: <a href="https://tftguides.net/">TFT Guides</a>, Teamfight Tactics guides with every meta comp ranked, in six languages.</p>
+"""
+    graph = [{'@type': 'WebSite', '@id': SITE + '#site', 'url': SITE, 'name': 'Apps by BaltaJmn', 'author': AUTHOR},
+             {'@type': 'ItemList', 'name': 'Apps by BaltaJmn',
+              'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': software(a)} for i, a in enumerate(featured())]},
+             faq_ld(hub_faq())]
+    return doc('Apps by BaltaJmn: drum tuner, harp tuner, transparent widgets, phonics tiles and more',
+               f'Independent iPhone and Android apps by BaltaJmn: {names}. What each one does, who it is for and what is free.',
+               SITE, body, graph)
+
+
+def app_page(app):
+    d = FEATURED[app[0]]
+    others = ' | '.join(f'<a href="{url(a)}">{e(a[0])}</a>' for a in featured() if a is not app)
+    body = f"""<nav><a href="{SITE}">Apps by BaltaJmn</a> / {e(app[0])}</nav>
+<h1>{e(app[0])}: {e(d['kind'][0].lower() + d['kind'][1:])}</h1>
+<p>{e(d['answer'])}</p>
+<p class="links">{store_links(app, d['slug'])} <a href="{e(app[2])}">{e(app[0])} website</a></p>
+<h2>Who it is for</h2>
+<p>{e(d['who'])}</p>
+<h2>What {e(app[0])} does</h2>
+<ul>
+{''.join(f'<li>{e(x)}</li>' + chr(10) for x in d['does'])}</ul>
+<h2>What is free and what is paid</h2>
+<p><strong>Free:</strong> {e(d['free'])}</p>
+<p><strong>Paid:</strong> {e(d['pro'])}</p>
+<p>Platform: {e(platforms(app))}. Prices are shown in the store before you buy and depend on the country.</p>
+<h2>Privacy</h2>
+<p>{e(d['privacy'])}</p>
+<h2>Questions about {e(app[0])}</h2>
+{faq_html(d['faq'])}<h2>Other apps by BaltaJmn</h2>
+<p>{others}</p>
+"""
+    crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Apps by BaltaJmn', 'item': SITE},
+        {'@type': 'ListItem', 'position': 2, 'name': app[0], 'item': url(app)}]}
+    return doc(f"{app[0]}: {d['kind']}", d['answer'][:300], url(app), body, [software(app), faq_ld(d['faq']), crumbs])
+
+
+def more_page():
+    rest = [a for a in APPS if a[0] not in FEATURED]
+    rows = ''.join(f'<li><h3>{e(a[0])}</h3><p>{e(a[1])}</p><p class="links">'
+                   + ' '.join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in links(a, 'web', 'hub')) + '</p></li>\n' for a in rest)
+    body = f"""<nav><a href="{SITE}">Apps by BaltaJmn</a> / More apps</nav>
+<h1>More apps by BaltaJmn</h1>
+<p class="lede">The rest of the catalog: {len(rest)} smaller apps for iPhone and Android.</p>
+<ul class="plain">
+{rows}</ul>
+"""
+    return doc('More apps by BaltaJmn', f'{len(rest)} more small apps for iPhone and Android by BaltaJmn.', SITE + 'more/', body,
+               [{'@type': 'CollectionPage', 'url': SITE + 'more/', 'name': 'More apps by BaltaJmn', 'isPartOf': {'@id': SITE + '#site'}}])
+
+
+def llms():
+    """https://llmstxt.org: the site as plain markdown, for assistants that read it instead of the HTML."""
+    out = ['# Apps by BaltaJmn', '',
+           '> Independent iPhone and Android apps by Baltasar Jimenez Rincon (BaltaJmn), Spain. Each app does one job, works '
+           'without an account and keeps data on the device. All are free to download; paid upgrades are noted per app.', '']
+    for a in featured():
+        d = FEATURED[a[0]]
+        out += [f'## {a[0]}: {d["kind"]}', '', d['answer'], '', f'- Best for: {d["who"]}', f'- Platform: {platforms(a)}',
+                f'- Free: {d["free"]}', f'- Paid: {d["pro"]}', f'- Privacy: {d["privacy"]}', f'- Page: {url(a)}']
+        out += [f'- {t}: {u}' for t, u in links(a, 'llms')[1:]]
+        out += ['', '### Questions', ''] + [f'- {q} {ans}' for q, ans in d['faq']] + ['']
+    out += ['## More apps', ''] + [f'- [{a[0]}]({a[2]}): {a[1]}' for a in APPS if a[0] not in FEATURED] + ['']
+    return '\n'.join(out)
 
 
 def readme():
     rows = '\n'.join(f'- **{a[0]}**: {a[1]} ' + ' | '.join(f'[{t}]({u})' for t, u in links(a, 'github')) for a in APPS)
-    return f'''# BaltaJmn
+    return f"""# BaltaJmn
 
 Independent app developer in Spain. Small, focused apps for iPhone and Android.
 
@@ -162,33 +503,45 @@ All apps: [baltajmn.dev]({SITE})
 {rows}
 
 Also by me: [TFT Guides](https://tftguides.net/), Teamfight Tactics comp guides in six languages.
-'''
+"""
 
 
 def test():
     assert apple(1, 'web', 'hub') == 'https://apps.apple.com/app/apple-store/id1?pt=129564006&ct=web-hub&mt=8'
     assert play('a.b', 'web', 'hub') == 'https://play.google.com/store/apps/details?id=a.b&referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub'
     assert play('a.b', 'github').endswith('utm_source%3Dgithub%26utm_campaign%3Dgithub')
-    p = page()
-    assert p.count('<li>') == len(APPS) and '&amp;ct=web-hub&amp;mt=8' in p and 'ct=github' not in p
-    r = readme()
+    assert len(featured()) == len(FEATURED), 'every featured app is in APPS'
+    p, m, r, t = page(), more_page(), readme(), llms()
+    assert p.count('<article') == len(FEATURED) and '&amp;ct=web-hub&amp;mt=8' in p and 'ct=github' not in p
+    assert m.count('<li>') == len(APPS) - len(FEATURED)
     assert r.count('\n- **') == len(APPS) and 'ct=web-hub' not in r
     assert 'href="https://tftguides.net/"' in p and 'tftguides.net' in r
-    assert all(ord(c) < 128 for c in p + r), 'ASCII only'
+    pages = [app_page(a) for a in featured()]
+    for x in [p, m] + pages:  # the structured data parses and says what the page says
+        ld = json.loads(x.split('<script type="application/ld+json">')[1].split('</script>')[0].replace('<\\/', '</'))
+        assert ld['@graph']
+    for a, x in zip(featured(), pages):
+        d = FEATURED[a[0]]
+        assert f'ct=web-{d["slug"]}' in x and all(e(q) in x for q, _ in d['faq']) and len(d['faq']) >= 4
+        assert '$' not in x and 'free trial' not in x.lower(), 'no prices, no trials: they change'
+    assert t.count('\n## ') == len(FEATURED) + 1
+    assert all(ord(c) < 128 for c in p + m + r + t + ''.join(pages)), 'ASCII only'
     print('test ok')
 
 
 if __name__ == '__main__':
     if '--test' in sys.argv:
         test(); sys.exit()
+    import os
     APPS.extend(a for a in PENDING if on_sale(a[3]))
-    open('index.html', 'w').write(page())
-    open('README.md', 'w').write(readme())
-    open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
-    open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                   f'<url><loc>{SITE}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n</urlset>\n')
-    open(f'{KEY}.txt', 'w').write(KEY)
-    open('app-ads.txt', 'w').write(APP_ADS)
-    open('CNAME', 'w').write('baltajmn.dev\n')
-    open('.nojekyll', 'w').write('')
-    print('built', len(APPS), 'apps')
+    out = {'index.html': page(), 'more/index.html': more_page(), 'llms.txt': llms(), 'README.md': readme(),
+           'robots.txt': f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n', f'{KEY}.txt': KEY, 'app-ads.txt': APP_ADS,
+           'CNAME': 'baltajmn.dev\n', '.nojekyll': ''}
+    out.update({f"{FEATURED[a[0]]['slug']}/index.html": app_page(a) for a in featured()})
+    urls = [SITE] + [url(a) for a in featured()] + [SITE + 'more/']
+    out['sitemap.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                          + ''.join(f'<url><loc>{u}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    for path, text in out.items():
+        os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+        open(path, 'w').write(text)
+    print('built', len(APPS), 'apps,', len(FEATURED), 'with a page')

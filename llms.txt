@@ -1,0 +1,165 @@
+# Apps by BaltaJmn
+
+> Independent iPhone and Android apps by Baltasar Jimenez Rincon (BaltaJmn), Spain. Each app does one job, works without an account and keeps data on the device. All are free to download; paid upgrades are noted per app.
+
+## Drumwell: Drum tuner app for iPhone
+
+Drumwell is a drum tuner for iPhone that reads the pitch of the head at every lug. You tap next to each tension rod and it shows the pitch in Hz, which rods to tighten or loosen and by how much, and when the whole head is even.
+
+- Best for: Drummers who want to tune a snare, toms or a bass drum evenly without tuning by ear, and anyone who wants to bring a drum back to a tuning they saved.
+- Platform: iPhone
+- Free: One drum is free for good, with the lug readings, the targets and the pitch of the drum.
+- Paid: Drumwell Pro adds more drums (snare, rack toms, floor toms and bass drum, with 4 to 16 lugs), saved tunings, whole kit tunings, kit intervals from a root note and named tunings (jazz, rock, funk). It is paid once or by subscription.
+- Privacy: No account and it works offline. Nothing is recorded: the sound is analysed on the iPhone as you tap.
+- Page: https://baltajmn.dev/drumwell/
+- App Store: https://apps.apple.com/app/apple-store/id6833335973?pt=129564006&ct=llms&mt=8
+
+### Questions
+
+- How do I tune a drum with an app? Tap the head about an inch in from each tension rod. A drum tuner app such as Drumwell reads the pitch at that lug and tells you which rods to tighten or loosen until every lug reads the same. Then strike the center to check the note of the whole drum.
+- What is a good drum tuner app for iPhone? Drumwell is a drum tuner for iPhone that works lug by lug: it shows the pitch at every lug in Hz, which rod to turn and how far, and it is free for one drum.
+- Does Drumwell work for snare, toms and bass drum? Yes. The free version tunes one drum. Pro adds the rest of the kit: snare, rack toms, floor toms and bass drum, with 4 to 16 lugs and both heads.
+- Do I need an external microphone? No. Drumwell listens through the iPhone's own microphone and a light tap with a stick is enough. A USB-C or wired microphone also works if you want the phone away from the drum.
+- Is Drumwell free? One drum is free for good with everything it needs. Pro, for more drums and saved tunings, is a one-time purchase or a subscription.
+
+## Kinnor: Lyre and harp tuner app for iPhone
+
+Kinnor is a tuner for iPhone made for lyres and harps. It draws the whole instrument string by string, recognizes the string you pluck, shows how far it is from its note and whether to tune it up or down, and moves to the next string when it is right.
+
+- Best for: Players of lyres, lyre harps, lap harps, lever harps and pedal harps, beginners included, because it shows the note of each string. Common sizes are built in and any count from 3 to 47 strings can be set up.
+- Platform: iPhone
+- Free: One instrument in its standard tuning, string by string, as often as you like, is free for good.
+- Paid: Kinnor Pro adds every instrument you own with its own setup, a sweep that shows every string that is off after one glissando, any key, a reference pitch from A = 415 to 446 Hz (432 included), a lever chart for each key, a record of which strings drift between sessions and a reference tone for each string. It is a yearly or monthly subscription, or a single lifetime purchase.
+- Privacy: What Kinnor hears stays on the iPhone. Nothing is recorded.
+- Page: https://baltajmn.dev/kinnor/
+- App Store: https://apps.apple.com/app/apple-store/id6843479381?pt=129564006&ct=llms&mt=8
+
+### Questions
+
+- How do I tune a lyre harp with my phone? Choose your instrument and its number of strings in a harp tuner app such as Kinnor, pluck the string it shows and turn the peg until the mark sits in the green band. The app moves on to the next string until all of them are green.
+- Is there a tuner app made for lyre harps? Yes. Kinnor is an iPhone tuner made for lyres and harps: it knows the note of every string of lyres, lyre harps, lap harps, lever harps and pedal harps, instead of only naming the note it hears.
+- Can I tune a 16 or 19 string lyre harp with Kinnor? Yes. 15, 16, 19, 21 and 24 string lyre harps are built in, and any count from 3 to 47 strings can be set up.
+- Can Kinnor tune to 432 Hz? Yes, with Kinnor Pro the reference pitch can be set from A = 415 to 446 Hz, 432 included.
+- Is Kinnor free? Tuning one instrument in its standard tuning is free for good. Pro is a subscription or a single lifetime purchase.
+
+## Clearwell: Transparent widget and icon app for iPhone and iPad
+
+Clearwell makes transparent widgets and transparent icons for the iPhone and iPad Home Screen. It cuts your own wallpaper into the exact pieces that sit under each widget and icon spot, so the spot seems to disappear and you get empty space wherever you want it.
+
+- Best for: People who want an aesthetic or minimal Home Screen: blank spaces between icons, icons placed anywhere, or a widget that shows only the time over the wallpaper.
+- Platform: iPhone
+- Free: Your first Home Screen page is included, with plain icons and empty transparent widgets in every size.
+- Paid: Clearwell Pro is a single one-time purchase: any number of Home Screen pages, widgets with a clock, the date, a calendar, the battery, a countdown or your own text, installing every icon of a page without Shortcuts, a dark wallpaper that follows Dark Mode and exporting a whole page at once.
+- Privacy: No account and no tracking. The pictures of your Home Screen are processed on the device and never uploaded.
+- Page: https://baltajmn.dev/clearwell/
+- App Store: https://apps.apple.com/app/apple-store/id6833337250?pt=129564006&ct=llms&mt=8
+
+### Questions
+
+- How do I make a transparent widget on iPhone? Take a screenshot of an empty Home Screen page, open it in a transparent widget app such as Clearwell and tap the spot you want. The app cuts that piece of your wallpaper and shows it in a widget, so the spot looks empty.
+- How do I leave blank spaces between icons on the iPhone Home Screen? The usual way to make a spot look empty is a transparent widget or icon that shows the piece of wallpaper behind it. Clearwell makes those pieces from a screenshot of your own wallpaper, lined up for your model.
+- Does Clearwell work on iOS 26 and iOS 27? Yes. Every icon and widget spot was measured on each iPhone and iPad screen on iOS 26 and iOS 27, with small and with large icons.
+- Do transparent icons need the Shortcuts app? A single icon is added with Apple's Shortcuts app, following the steps in Clearwell. With Pro, every icon of a page is installed in one go from a profile, with no Shortcuts.
+- Is Clearwell a subscription? No. The first Home Screen page is free and Clearwell Pro is a one-time purchase.
+
+## Tilewell: Phonics letter tiles app for iPhone
+
+Tilewell is a letter tile board for teaching reading and spelling on iPhone. The tiles are color coded, say their sounds in an American English voice and follow the order of a structured literacy lesson (Orton-Gillingham style): CVC words, digraphs, vowel teams, syllables and suffixes.
+
+- Best for: Parents, tutors and teachers teaching a child to read and spell, including children with dyslexia, and tutors who share a tile board on a video call.
+- Platform: iPhone
+- Free: The whole board for one reader, every tile, the sounds of the 26 letters, reading a row aloud, the sound game with the letters and the short a list come with the app.
+- Paid: Tilewell Pro, bought once or by yearly or monthly subscription, adds the sounds of every team and word part, sounding words out, all 41 lists with spelling mode, the blending strip, read aloud, boards for up to 8 readers and PDF reports. Tilewell Tutor, a yearly subscription, adds a clean board for screen sharing, lessons saved per student and your own word lists.
+- Privacy: No ads, no account and no tracking. The boards stay on the device. Tilewell is independent and is not affiliated with any reading program.
+- Page: https://baltajmn.dev/tilewell/
+- App Store: https://apps.apple.com/app/apple-store/id6833336538?pt=129564006&ct=llms&mt=8
+
+### Questions
+
+- Is there a letter tile app for Orton-Gillingham style lessons? Yes. Tilewell is a phonics letter tile board for iPhone with color-coded tiles that say their sounds, arranged for structured literacy lessons: CVC words, digraphs, vowel teams, syllables and suffixes. It is independent and not affiliated with any reading program.
+- What app helps teach a child with dyslexia to read? Tilewell is a letter tile board for children learning to read, including children with dyslexia: tiles that say their sounds, a font that is easy to read with dyslexia, larger tiles and word lists by phonics pattern. It is a teaching aid, not a diagnosis or a therapy.
+- Can I use Tilewell for online tutoring? Yes. Tilewell Tutor adds a clean board with only the board and the tiles to share your screen on a video call, lessons saved for each student and your own word lists.
+- Does Tilewell work in Spanish? Yes. Setting the reading language to Spanish gives syllable tiles, 422 words in 35 lists of the syllabic method and a Spanish voice.
+- Is Tilewell free? The board, every tile and the letter sounds for one reader are free. Pro is a one-time purchase or a subscription.
+
+## Globelet: Tiny planet photo and video app for iPhone
+
+Globelet turns photos, panoramas and videos into tiny planets on iPhone: the ground curls into a ball and the sky wraps around it. It works on video too, so every frame of a clip becomes the planet, moving, with its sound.
+
+- Best for: People who want the tiny planet (little planet) effect from ordinary photos and panoramas, and owners of 360 cameras who want to turn 360 pictures and video into planets (with Pro).
+- Platform: iPhone
+- Free: Photos and panoramas, as planet or tunnel, saved as a 2048 px JPEG with no watermark.
+- Paid: Globelet Pro is a single purchase: planet video export with sound, the turning video and GIF, lossless PNG stills at the largest size the iPhone can make, video at 2160 px and true 360 pictures with tilt.
+- Privacy: Everything is made on the iPhone. Nothing is uploaded, there is no account and there are no ads.
+- Page: https://baltajmn.dev/globelet/
+- App Store: https://apps.apple.com/app/apple-store/id6835494363?pt=129564006&ct=llms&mt=8
+
+### Questions
+
+- How do I make a tiny planet photo on iPhone? Open a photo or a panorama in a tiny planet app such as Globelet. It bends the picture so the ground becomes a ball and the sky wraps around it; then you turn and resize the planet and save it.
+- Can I make a tiny planet video? Yes. Globelet turns any clip from your library into a moving planet and exports it with its sound. Video export is part of Globelet Pro.
+- Do I need a 360 camera for a tiny planet? No. An ordinary photo or a phone panorama works. Pictures from a 360 camera wrap with no seam; that mode is part of Globelet Pro.
+- Does Globelet add a watermark? Free exports have no watermark: they are 2048 px JPEGs.
+- Is Globelet a subscription? No. Photos and panoramas are free and Globelet Pro is a single purchase.
+
+## FlowTime: Pomodoro and Flowtime (Flowmodoro) timer for iPhone and Android
+
+FlowTime is a free study and focus timer for iPhone and Android with three modes: classic Pomodoro, the Flowtime technique (Flowmodoro), where there is no countdown and your break comes from how long you worked, and a percentage mode. It also has shared rooms to study with friends.
+
+- Best for: Students and people who work at a desk, especially those who find that a fixed 25 minute Pomodoro cuts them off when they are concentrating.
+- Platform: iPhone and Android
+- Free: All three modes, the Lock Screen session, the widget, tasks, tags, the 12 sounds, the streak, the stats, CSV export, backups and Coop are free, supported by ads.
+- Paid: FlowTime Pro removes the ads and adds a weekly focus report, a heatmap of the whole year with stats by hour, mode, tag and task, a choice of six alert sounds, more sounds and themes, and no limits on tags, tasks and mixes.
+- Privacy: Your sessions, tasks and stats stay on the phone. An account is optional and only needed for Coop.
+- Page: https://baltajmn.dev/flowtime/
+- App Store: https://apps.apple.com/app/apple-store/id6819302003?pt=129564006&ct=llms&mt=8
+- Google Play: https://play.google.com/store/apps/details?id=com.baltajmn.flowtime&referrer=utm_source%3Dllms%26utm_campaign%3Dllms
+
+### Questions
+
+- What is the Flowtime technique? The Flowtime technique, also called Flowmodoro, is an alternative to Pomodoro: you work with no countdown for as long as you stay focused, and the length of the break is calculated from the time you worked.
+- Is there an app for the Flowtime technique (Flowmodoro)? Yes. FlowTime, for iPhone and Android, has a Flowtime mode that times your work with no countdown and gives you a break in proportion, next to a classic Pomodoro mode.
+- Can I use a Pomodoro timer together with friends? Yes. FlowTime has Coop rooms: a private room for up to 8 people with one shared timer that anyone can start or pause, joined with a code or a link. Coop asks you to sign in with Apple or Google; the rest of the app needs no account.
+- Is FlowTime free? Yes. The three timer modes, the stats, the sounds and the shared rooms are free with ads. Pro removes the ads and adds detailed reports.
+- Does the timer keep running if I close the app? Yes. The timer runs on the clock, not on the screen, and you get an alert at the end of each phase.
+
+## MoodTraker: Year in pixels mood tracker for iPhone and Android
+
+MoodTraker is a mood tracker for iPhone and Android built around the year in pixels: one tap a day gives one colored square, and the whole year fits on one grid. It does not ask you to write a diary, and it has no ads and needs no account.
+
+- Best for: People who want to track their mood in a few seconds a day, see patterns over months, or take a monthly summary to a therapist.
+- Platform: iPhone and Android
+- Free: Up to six moods, one with a photo, the daily note, the full year grid, the statistics, three share cards and the backup are free, with no ads.
+- Paid: MoodTraker Pro adds a photo on every mood, unlimited moods, saving and sharing the monthly PDF report, tags over 90 days and a year, and optional check-ins on the weekdays that tend to be hard. It comes yearly, monthly or once for life.
+- Privacy: No account needed and no tracking. Notes, tags and photos stay on the phone unless you choose to share them. It gives no mental health advice and no AI reads your entries.
+- Page: https://baltajmn.dev/moodtraker/
+- App Store: https://apps.apple.com/app/apple-store/id6819302341?pt=129564006&ct=llms&mt=8
+- Google Play: https://play.google.com/store/apps/details?id=com.baltajmn.mood&referrer=utm_source%3Dllms%26utm_campaign%3Dllms
+
+### Questions
+
+- What is a year in pixels? A year in pixels is a grid with one square for every day of the year, each colored by the mood of that day, so the whole year can be read at a glance.
+- What is a simple mood tracker app with no journaling? MoodTraker, for iPhone and Android, logs the day with one tap on a face and fills a year-in-pixels grid. Notes and tags are optional.
+- Can I show my mood log to my therapist? Yes. MoodTraker makes a monthly PDF report on your phone with the mood day by day and the average of each tag. Viewing it is free; saving and sharing it are part of Pro. It is a record to bring to an appointment: MoodTraker gives no mental health advice.
+- Is MoodTraker free and without ads? Yes. The year grid, statistics, share cards and backup are free and there are no ads. Pro adds extras such as photos on every mood.
+- Does MoodTraker need an account? No. Everything lives on the phone. An account is only for the optional friends feature.
+
+## More apps
+
+- [Chroma](https://color.baltajmn.dev/): Photo a day diary: one photo and one color each day, shared with friends if you want.
+- [Quilt](https://quilt.baltajmn.dev/): Habit tracker that turns your year into a quilt, one patch a day, with streaks and friends.
+- [Sleeper](https://sleeper.baltajmn.dev/): Bedtime calculator that sets your alarm for the end of a sleep cycle.
+- [Test4Test](https://testers.baltajmn.dev/): Developers test each other's apps to meet Google Play's rule of 12 testers for 14 days.
+- [Bobbin](https://bullet.baltajmn.dev/): Bullet journal with rapid logging, bullets and migration by hand. Your journal stays on your phone.
+- [Allocute](https://allocute.baltajmn.dev/): Federal sentencing guidelines calculator: offense level, criminal history and range, with citations.
+- [Klarat](https://klarat.baltajmn.dev/): Practice for the Swedish citizenship test: 431 questions with an explanation for every answer.
+- [Lane Judge](https://lanejudge.baltajmn.dev/): Pinewood derby race manager: heat chart, standings and a finish line camera.
+- [Lapmend](https://lapmend.baltajmn.dev/): Trims and merges Apple Health workouts you forgot to stop or that got split in two.
+- [Regwell](https://regwell.baltajmn.dev/): FAR/AIM: all of 14 CFR, the AIM and the Pilot/Controller Glossary, offline and kept current.
+- [Shushwell](https://shushwell.baltajmn.dev/): A rhythmic shush for your baby that keeps going with the screen locked and gets louder when baby cries.
+- [Stepback](https://stepback.baltajmn.dev/): Rehearse the cosmetology, esthetics or nail tech state board practical exam with a timed proctor.
+- [Whistlepost](https://whistlepost.baltajmn.dev/): Tells you the railroad, subdivision and milepost where you stand, and the nearest crossing.
+- [Sweetpin](https://sweetpin.baltajmn.dev/): Couple missions on a map: date plans to complete together, with rewards.
+- [Tiltshot](https://tiltshot.baltajmn.dev/): Camera guide that shows whoever holds the phone the pose and the angle for the photo you want.
+- [Dryspell](https://dryspell.baltajmn.dev/): Reads the hourly forecast against the limits of your paint, stain, concrete or sealer and shows the hours that work.
+- [Exertional](https://exertional.baltajmn.dev/): The Dictionary of Occupational Titles and the Medical-Vocational Guidelines, for Social Security disability hearings.
