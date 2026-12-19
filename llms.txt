@@ -163,3 +163,6 @@ MoodTraker is a mood tracker for iPhone and Android built around the year in pix
 - [Tiltshot](https://tiltshot.baltajmn.dev/): Camera guide that shows whoever holds the phone the pose and the angle for the photo you want.
 - [Dryspell](https://dryspell.baltajmn.dev/): Reads the hourly forecast against the limits of your paint, stain, concrete or sealer and shows the hours that work.
 - [Exertional](https://exertional.baltajmn.dev/): The Dictionary of Occupational Titles and the Medical-Vocational Guidelines, for Social Security disability hearings.
+- [Humlark](https://humlark.baltajmn.dev/): Writes the melody you hum, sing or whistle as sheet music, with PDF, MIDI and MusicXML export.
+- [Ledgerleaf](https://ledgerleaf.baltajmn.dev/): Values your U.S. savings bonds and shows which ones stopped earning. Series EE, I and E.
+- [Plyscribe](https://plyscribe.baltajmn.dev/): Reads a photographed handwritten chess scoresheet and writes a clean PGN, checking every move.

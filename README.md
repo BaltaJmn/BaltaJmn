@@ -28,5 +28,8 @@ All apps: [baltajmn.dev](https://baltajmn.dev/)
 - **Tiltshot**: Camera guide that shows whoever holds the phone the pose and the angle for the photo you want. [Website](https://tiltshot.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6844610813?pt=129564006&ct=github&mt=8)
 - **Dryspell**: Reads the hourly forecast against the limits of your paint, stain, concrete or sealer and shows the hours that work. [Website](https://dryspell.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6832972275?pt=129564006&ct=github&mt=8)
 - **Exertional**: The Dictionary of Occupational Titles and the Medical-Vocational Guidelines, for Social Security disability hearings. [Website](https://exertional.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6835880354?pt=129564006&ct=github&mt=8)
+- **Humlark**: Writes the melody you hum, sing or whistle as sheet music, with PDF, MIDI and MusicXML export. [Website](https://humlark.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6833111608?pt=129564006&ct=github&mt=8)
+- **Ledgerleaf**: Values your U.S. savings bonds and shows which ones stopped earning. Series EE, I and E. [Website](https://ledgerleaf.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6833053468?pt=129564006&ct=github&mt=8)
+- **Plyscribe**: Reads a photographed handwritten chess scoresheet and writes a clean PGN, checking every move. [Website](https://plyscribe.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6833197630?pt=129564006&ct=github&mt=8)
 
 Also by me: [TFT Guides](https://tftguides.net/), Teamfight Tactics comp guides in six languages.
