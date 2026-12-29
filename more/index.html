@@ -3,66 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>More apps by BaltaJmn</title>
+<title>All the apps by BaltaJmn</title>
 <link rel="canonical" href="https://baltajmn.dev/more/">
-<meta name="description" content="25 more small apps for iPhone and Android by BaltaJmn.">
-<meta property="og:title" content="More apps by BaltaJmn">
-<meta property="og:description" content="25 more small apps for iPhone and Android by BaltaJmn.">
+<meta name="description" content="The 32 iPhone and Android apps by BaltaJmn, what each one does and where to get it.">
+<meta property="og:title" content="All the apps by BaltaJmn">
+<meta property="og:description" content="The 32 iPhone and Android apps by BaltaJmn, what each one does and where to get it.">
 <meta property="og:url" content="https://baltajmn.dev/more/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://baltajmn.dev/og/index.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/f/public-sans-500.woff" as="font" type="font/woff" crossorigin>
 <link rel="alternate" type="text/plain" href="https://baltajmn.dev/llms.txt" title="Plain text summary for AI assistants">
 <style>
-:root { color-scheme: light dark; --fg: #1c1c1e; --muted: #5f5f66; --line: #e4e4e8; --link: #0a58ca; }
-@media (prefers-color-scheme: dark) { :root { --fg: #f2f2f4; --muted: #a8a8b0; --line: #2e2e33; --link: #7ab3ff; } }
-body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); max-width: 720px; margin: 0 auto; padding: 32px 20px; }
-h1 { font-size: 2em; line-height: 1.2; margin: 0 0 4px; }
-h2 { font-size: 1.35em; margin: 40px 0 6px; }
-h3 { font-size: 1.05em; margin: 22px 0 2px; }
-ul { padding-left: 1.2em; }
-li { margin: 4px 0; }
-article { padding: 4px 0 18px; border-bottom: 1px solid var(--line); }
-.kind, .lede, footer, nav { color: var(--muted); }
-.kind { margin: 0 0 6px; }
-.links a { margin-right: 14px; }
-.plain { list-style: none; padding: 0; }
-.plain li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.plain p { margin: 2px 0; }
-a { color: var(--link); }
-footer { margin-top: 40px; font-size: .9em; }
+@font-face { font-family: "Public Sans"; src: url(/f/public-sans-400.woff) format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url(/f/public-sans-500.woff) format("woff"); font-weight: 500; font-display: swap; }
+:root { color-scheme: light dark; --paper: #fff; --ink: #000; --gray: #6e6e6e; --edge: rgba(0,0,0,.09); --pad: max(clamp(20px, 7vw, 104px), (100vw - 1400px) / 2); }
+@media (prefers-color-scheme: dark) { :root { --paper: #000; --ink: #fff; --gray: #9c9c9c; --edge: rgba(255,255,255,.16); } }
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation-duration: .1s; }
+::view-transition-new(root) { animation-duration: .2s; animation-delay: .07s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.55 "Public Sans", system-ui, sans-serif; color: var(--ink); background: var(--paper); margin: 0; padding: clamp(28px, 6vw, 88px) var(--pad) 48px; }
+body > * { max-width: clamp(1080px, 71vw, 1400px); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, summary, .index, .btn, dt { font-weight: 500; }
+h1 { font-size: clamp(38px, 5.7vw, 104px); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+h2, h3, dt { font-size: 1em; line-height: 1.4; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; text-decoration-color: var(--gray); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+img { display: block; }
+.icon { border-radius: 23%; outline: 1px solid var(--edge); outline-offset: -1px; }
+.gray { color: var(--gray); }
+.index { font-size: clamp(23px, 2.85vw, 49px); line-height: 1.54; letter-spacing: -.024em; color: var(--gray); margin-top: 1.5em; }
+.index section, .index > p { margin-bottom: .72em; text-wrap: pretty; }
+.index h2, .index ul, .index li { display: inline; font-size: 1em; line-height: inherit; }
+.index h2 { margin-right: .3em; }
+.index li { margin-right: .16em; }
+.index a { text-decoration: none; }
+.index a, .index h2, .index p { transition: opacity .18s; }
+h1 img { display: inline-block; width: .82em; height: .82em; vertical-align: -.07em; margin-right: .2em; }
+.index b { font-weight: inherit; color: var(--ink); }
+.index b, .name { white-space: nowrap; }
+.index img, .index i { display: inline-block; width: 1.24em; height: 1.24em; vertical-align: -.29em; margin-right: .24em; }
+.index i { border: .07em solid; border-radius: 23%; }
+@media (hover: hover) { .index:has(a:hover) :is(a:not(:hover), h2, p) { opacity: .25; } }
+.small.index { font-size: clamp(19px, 1.9vw, 24px); margin-top: 0; }
+.two { display: grid; gap: 28px clamp(32px, 6vw, 88px); margin-top: clamp(56px, 8vw, 104px); }
+.two p + p { margin-top: .8em; }
+.home { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; text-decoration: none; margin-bottom: clamp(40px, 7vw, 88px); }
+.home img { width: 26px; height: 26px; }
+.big { width: clamp(84px, 9vw, 120px); height: auto; margin-bottom: clamp(20px, 2.6vw, 32px); }
+.kind { display: block; font-size: clamp(23px, 2.85vw, 49px); line-height: 1.25; letter-spacing: -.024em; color: var(--gray); margin-top: .5em; }
+.lead { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; letter-spacing: -.008em; max-width: 38em; margin: 1.6em 0 0; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; }
+.btn { background: var(--ink); color: var(--paper); text-decoration: none; padding: 13px 22px 14px; border-radius: 99px; line-height: 1.2; }
+.btn:hover { background: var(--gray); }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 338px); gap: clamp(14px, 2.6vw, 33px); margin: clamp(44px, 6vw, 72px) calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 4px; overflow-x: auto; max-width: none; scroll-snap-type: x proximity; scroll-padding: 0 var(--pad); scrollbar-width: none; }
+.shots img { width: 100%; height: auto; border-radius: 12.5% / 5.75%; outline: 1px solid var(--edge); outline-offset: -1px; scroll-snap-align: start; }
+.facts { display: grid; gap: clamp(38px, 4.6vw, 60px); margin-top: clamp(56px, 8vw, 104px); }
+.facts h2, .two h2, .list h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; margin-bottom: 12px; }
+.facts dd, .facts ul { max-width: 40em; }
+.facts li { list-style: none; }
+.facts li + li, .facts p + p { margin-top: .6em; }
+details + details { margin-top: 12px; }
+summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 1fr 14px; gap: 18px; align-items: start; line-height: 1.4; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 13px; height: 13px; margin-top: .33em; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat; transition: background-size .2s; }
+[open] > summary::after { background-size: 100% 1.5px, 1.5px 0; }
+details p { color: var(--gray); margin: 6px 32px 22px 0; }
+.list { margin-top: clamp(44px, 6vw, 72px); }
+.list ul { display: grid; gap: 30px clamp(32px, 6vw, 88px); margin: 18px 0 clamp(44px, 6vw, 64px); }
+.list li { list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 0 18px; align-content: start; }
+.list img { width: 56px; height: 56px; grid-row: span 3; }
+.list h2 { color: var(--gray); }
+.list p + p { margin-top: 4px; }
+.list p a, footer a { display: inline-block; margin-right: 16px; }
+footer { margin-top: clamp(64px, 9vw, 112px); font-size: 15px; color: var(--gray); }
+footer p + p { margin-top: 10px; }
+footer a { color: var(--ink); padding: 4px 0; }
+@media (min-width: 780px) {
+  .two { grid-template-columns: 5fr 7fr; }
+  .facts h2 { margin: 0; }
+  .shots { grid-auto-columns: min(338px, calc((100% - 2 * clamp(14px, 2.6vw, 33px)) / 3)); }
+  .facts > div { display: grid; grid-template-columns: 5fr 7fr; gap: 0 clamp(32px, 6vw, 88px); }
+  .list ul { grid-template-columns: 1fr 1fr; }
+}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "url": "https://baltajmn.dev/more/", "name": "More apps by BaltaJmn", "isPartOf": {"@id": "https://baltajmn.dev/#site"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "url": "https://baltajmn.dev/more/", "name": "All the apps by BaltaJmn", "isPartOf": {"@id": "https://baltajmn.dev/#site"}}]}</script>
 </head>
 <body>
-<nav><a href="https://baltajmn.dev/">Apps by BaltaJmn</a> / More apps</nav>
-<h1>More apps by BaltaJmn</h1>
-<p class="lede">The rest of the catalog: 25 smaller apps for iPhone and Android.</p>
-<ul class="plain">
-<li><h3>Chroma</h3><p>Photo a day diary: one photo and one color each day, shared with friends if you want.</p><p class="links"><a href="https://color.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6819301462?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.color&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
-<li><h3>Quilt</h3><p>Habit tracker that turns your year into a quilt, one patch a day, with streaks and friends.</p><p class="links"><a href="https://quilt.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6819302953?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.habit&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
-<li><h3>Sleeper</h3><p>Bedtime calculator that sets your alarm for the end of a sleep cycle.</p><p class="links"><a href="https://sleeper.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6820568314?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.sleeper&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
-<li><h3>Test4Test</h3><p>Developers test each other&#x27;s apps to meet Google Play&#x27;s rule of 12 testers for 14 days.</p><p class="links"><a href="https://testers.baltajmn.dev/">Website</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.test4test&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
-<li><h3>Bobbin</h3><p>Bullet journal with rapid logging, bullets and migration by hand. Your journal stays on your phone.</p><p class="links"><a href="https://bullet.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6828976187?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Allocute</h3><p>Federal sentencing guidelines calculator: offense level, criminal history and range, with citations.</p><p class="links"><a href="https://allocute.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6835876912?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Klarat</h3><p>Practice for the Swedish citizenship test: 431 questions with an explanation for every answer.</p><p class="links"><a href="https://klarat.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6836669918?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Lane Judge</h3><p>Pinewood derby race manager: heat chart, standings and a finish line camera.</p><p class="links"><a href="https://lanejudge.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6836730721?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Lapmend</h3><p>Trims and merges Apple Health workouts you forgot to stop or that got split in two.</p><p class="links"><a href="https://lapmend.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6835494207?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Regwell</h3><p>FAR/AIM: all of 14 CFR, the AIM and the Pilot/Controller Glossary, offline and kept current.</p><p class="links"><a href="https://regwell.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833383062?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Shushwell</h3><p>A rhythmic shush for your baby that keeps going with the screen locked and gets louder when baby cries.</p><p class="links"><a href="https://shushwell.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833074761?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Stepback</h3><p>Rehearse the cosmetology, esthetics or nail tech state board practical exam with a timed proctor.</p><p class="links"><a href="https://stepback.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6836683872?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Whistlepost</h3><p>Tells you the railroad, subdivision and milepost where you stand, and the nearest crossing.</p><p class="links"><a href="https://whistlepost.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6836772563?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Sweetpin</h3><p>Couple missions on a map: date plans to complete together, with rewards.</p><p class="links"><a href="https://sweetpin.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6844290448?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Tiltshot</h3><p>Camera guide that shows whoever holds the phone the pose and the angle for the photo you want.</p><p class="links"><a href="https://tiltshot.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6844610813?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Evenswing</h3><p>Listens to a pendulum clock and shows how far out of beat it is, how fast it runs and which way to turn the nut.</p><p class="links"><a href="https://evenswing.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6848791161?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Feltbar</h3><p>Tuner for the autoharp: every string of a 36 or 37 string bed, one after another, with the way to turn each pin.</p><p class="links"><a href="https://feltbar.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6848803822?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Bordona</h3><p>Tuner for guitarron, vihuela, bajo sexto, requinto, cuatro and tres, each with its own strings and octaves.</p><p class="links"><a href="https://bordona.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6850452034?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Pullrod</h3><p>Tuner for the pedal steel guitar that checks every pedal and lever change of your copedent.</p><p class="links"><a href="https://pullrod.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6850425390?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Roadchart</h3><p>Writes a song once in Nashville numbers and shows it in any key.</p><p class="links"><a href="https://roadchart.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6850427139?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Dryspell</h3><p>Reads the hourly forecast against the limits of your paint, stain, concrete or sealer and shows the hours that work.</p><p class="links"><a href="https://dryspell.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6832972275?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Exertional</h3><p>The Dictionary of Occupational Titles and the Medical-Vocational Guidelines, for Social Security disability hearings.</p><p class="links"><a href="https://exertional.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6835880354?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Humlark</h3><p>Writes the melody you hum, sing or whistle as sheet music, with PDF, MIDI and MusicXML export.</p><p class="links"><a href="https://humlark.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833111608?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Ledgerleaf</h3><p>Values your U.S. savings bonds and shows which ones stopped earning. Series EE, I and E.</p><p class="links"><a href="https://ledgerleaf.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833053468?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
-<li><h3>Plyscribe</h3><p>Reads a photographed handwritten chess scoresheet and writes a clean PGN, checking every move.</p><p class="links"><a href="https://plyscribe.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833197630?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<nav><a class="home" href="/"><img src="/icon.svg" alt="" width="26" height="26">BaltaJmn</a></nav>
+<h1>All 32 apps, with their store links.</h1>
+<main class="list">
+<h2>Music</h2>
+<ul>
+<li><img class="icon" src="/i/drumwell.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:drumwell"><h3>Drumwell</h3><p class="gray">Drum tuner that shows the pitch at every lug and which tension rods to turn.</p><p><a href="/drumwell/">What it does</a> <a href="https://apps.apple.com/app/apple-store/id6833335973?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/kinnor.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:kinnor"><h3>Kinnor</h3><p class="gray">Tuner for lyres and harps that draws your instrument string by string and follows the string you pluck.</p><p><a href="/kinnor/">What it does</a> <a href="https://apps.apple.com/app/apple-store/id6843479381?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/feltbar.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:feltbar"><h3>Feltbar</h3><p class="gray">Tuner for the autoharp: all 36 or 37 strings, one after another, and which way to turn each pin.</p><p><a href="https://feltbar.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6848803822?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/bordona.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:bordona"><h3>Bordona</h3><p class="gray">Tuner for guitarron, vihuela, bajo sexto, requinto, cuatro and tres, each with its own strings and octaves.</p><p><a href="https://bordona.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6850452034?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/pullrod.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:pullrod"><h3>Pullrod</h3><p class="gray">Tuner for the pedal steel guitar that checks every pedal and lever change of your copedent.</p><p><a href="https://pullrod.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6850425390?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/humlark.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:humlark"><h3>Humlark</h3><p class="gray">Writes the melody you hum, sing or whistle as sheet music, with PDF, MIDI and MusicXML export.</p><p><a href="https://humlark.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833111608?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/roadchart.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:roadchart"><h3>Roadchart</h3><p class="gray">Write a chart once in Nashville numbers and read it in any key.</p><p><a href="https://roadchart.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6850427139?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
 </ul>
-<footer>Made by Baltasar Jimenez Rincon (BaltaJmn), an independent developer in Spain. <a href="https://baltajmn.dev/">All apps</a> | <a href="https://github.com/BaltaJmn">GitHub</a> | <a href="https://ko-fi.com/baltajmn">Leave a tip for the apps</a></footer>
+<h2>Pictures</h2>
+<ul>
+<li><img class="icon" src="/i/clearwell.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:clearwell"><h3>Clearwell</h3><p class="gray">See-through Home Screen icons and widgets cut from your own wallpaper.</p><p><a href="/clearwell/">What it does</a> <a href="https://apps.apple.com/app/apple-store/id6833337250?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/globelet.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:globelet"><h3>Globelet</h3><p class="gray">Turns photos, panoramas and videos into tiny planets you can spin and save.</p><p><a href="/globelet/">What it does</a> <a href="https://apps.apple.com/app/apple-store/id6835494363?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/chroma.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:chroma"><h3>Chroma</h3><p class="gray">Photo a day diary: one photo and one color each day, shared with friends if you want.</p><p><a href="https://color.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6819301462?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.color&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
+<li><img class="icon" src="/i/tiltshot.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:tiltshot"><h3>Tiltshot</h3><p class="gray">Camera guide that shows whoever holds the phone the pose and the angle for the photo you want.</p><p><a href="https://tiltshot.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6844610813?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+</ul>
+<h2>Learning</h2>
+<ul>
+<li><img class="icon" src="/i/tilewell.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:tilewell"><h3>Tilewell</h3><p class="gray">Phonics letter tiles for teaching reading and spelling, with a voice for every sound.</p><p><a href="/tilewell/">What it does</a> <a href="https://apps.apple.com/app/apple-store/id6833336538?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/klarat.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:klarat"><h3>Klarat</h3><p class="gray">Practice for the Swedish citizenship test: 431 questions with an explanation for every answer.</p><p><a href="https://klarat.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6836669918?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/stepback.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:stepback"><h3>Stepback</h3><p class="gray">Rehearse the cosmetology, esthetics or nail tech state board practical: a proctor reads each section aloud and times it.</p><p><a href="https://stepback.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6836683872?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+</ul>
+<h2>Every day</h2>
+<ul>
+<li><img class="icon" src="/i/flowtime.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:flowtime"><h3>FlowTime</h3><p class="gray">Pomodoro and flow timer: your break adapts to how long you worked, and you can focus with friends.</p><p><a href="/flowtime/">What it does</a> <a href="https://apps.apple.com/app/apple-store/id6819302003?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.flowtime&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
+<li><img class="icon" src="/i/moodtraker.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:moodtraker"><h3>MoodTraker</h3><p class="gray">Year in pixels mood tracker: one tap a day fills your year with colors.</p><p><a href="/moodtraker/">What it does</a> <a href="https://apps.apple.com/app/apple-store/id6819302341?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.mood&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
+<li><img class="icon" src="/i/bobbin.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:bobbin"><h3>Bobbin</h3><p class="gray">Bullet journal with rapid logging, bullets and migration by hand. Your journal stays on your phone.</p><p><a href="https://bullet.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6828976187?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/quilt.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:quilt"><h3>Quilt</h3><p class="gray">Habit tracker that turns your year into a quilt, one patch a day, with streaks and friends.</p><p><a href="https://quilt.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6819302953?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.habit&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
+<li><img class="icon" src="/i/sleeper.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:sleeper"><h3>Sleeper</h3><p class="gray">Bedtime calculator that sets your alarm for the end of a sleep cycle.</p><p><a href="https://sleeper.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6820568314?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.sleeper&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
+<li><img class="icon" src="/i/shushwell.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:shushwell"><h3>Shushwell</h3><p class="gray">A rhythmic shush for your baby that keeps going with the screen locked and gets louder when baby cries.</p><p><a href="https://shushwell.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833074761?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/sweetpin.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:sweetpin"><h3>Sweetpin</h3><p class="gray">Date plans for two, each one a small mission with a place on the map and a reward in hearts.</p><p><a href="https://sweetpin.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6844290448?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/lapmend.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:lapmend"><h3>Lapmend</h3><p class="gray">Trims and merges Apple Health workouts you forgot to stop or that got split in two.</p><p><a href="https://lapmend.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6835494207?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+</ul>
+<h2>Home and hobbies</h2>
+<ul>
+<li><img class="icon" src="/i/evenswing.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:evenswing"><h3>Evenswing</h3><p class="gray">Listens to a pendulum clock and shows how far out of beat it is, how fast it runs and which way to turn the nut.</p><p><a href="https://evenswing.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6848791161?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/dryspell.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:dryspell"><h3>Dryspell</h3><p class="gray">Reads the hourly forecast against the limits of your paint, stain, concrete or sealer and shows the hours that work.</p><p><a href="https://dryspell.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6832972275?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/whistlepost.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:whistlepost"><h3>Whistlepost</h3><p class="gray">Tells you the railroad, subdivision and milepost where you stand, and the nearest crossing.</p><p><a href="https://whistlepost.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6836772563?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/lanejudge.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:lanejudge"><h3>Lane Judge</h3><p class="gray">Pinewood derby race manager: heat chart, standings and a finish line camera.</p><p><a href="https://lanejudge.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6836730721?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/plyscribe.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:plyscribe"><h3>Plyscribe</h3><p class="gray">Reads a photographed handwritten chess scoresheet and writes a clean PGN, checking every move.</p><p><a href="https://plyscribe.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833197630?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/ledgerleaf.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:ledgerleaf"><h3>Ledgerleaf</h3><p class="gray">Values your U.S. savings bonds and shows which ones stopped earning. Series EE, I and E.</p><p><a href="https://ledgerleaf.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833053468?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+</ul>
+<h2>Work</h2>
+<ul>
+<li><img class="icon" src="/i/regwell.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:regwell"><h3>Regwell</h3><p class="gray">FAR/AIM: all of 14 CFR, the AIM and the Pilot/Controller Glossary, offline and kept current.</p><p><a href="https://regwell.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6833383062?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/allocute.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:allocute"><h3>Allocute</h3><p class="gray">Federal sentencing guidelines calculator: offense level, criminal history and range, with citations.</p><p><a href="https://allocute.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6835876912?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/exertional.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:exertional"><h3>Exertional</h3><p class="gray">The Dictionary of Occupational Titles and the Medical-Vocational Guidelines, for Social Security disability hearings.</p><p><a href="https://exertional.baltajmn.dev/">Website</a> <a href="https://apps.apple.com/app/apple-store/id6835880354?pt=129564006&amp;ct=web-hub&amp;mt=8">App Store</a></p></li>
+<li><img class="icon" src="/i/test4test.webp" alt="" width="128" height="128" loading=lazy style="view-transition-name:test4test"><h3>Test4Test</h3><p class="gray">Developers test each other&#x27;s apps to meet Google Play&#x27;s rule of 12 testers for 14 days.</p><p><a href="https://testers.baltajmn.dev/">Website</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.test4test&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub">Google Play</a></p></li>
+</ul>
+</main>
+<footer>
+<p>Made in Spain by Baltasar Jimenez Rincon (BaltaJmn), an independent developer.</p>
+<p><a href="mailto:baltajmn@gmail.com">baltajmn@gmail.com</a> <a href="https://github.com/BaltaJmn">GitHub</a> <a href="https://ko-fi.com/baltajmn">Leave a tip for the apps</a></p>
+</footer>
 </body>
 </html>

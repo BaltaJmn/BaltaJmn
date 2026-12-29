@@ -10,36 +10,110 @@
 <meta property="og:description" content="MoodTraker is a mood tracker for iPhone and Android built around the year in pixels: one tap a day gives one colored square, and the whole year fits on one grid. It does not ask you to write a diary, and it has no ads and needs no account.">
 <meta property="og:url" content="https://baltajmn.dev/moodtraker/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://baltajmn.dev/og/moodtraker.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/f/public-sans-500.woff" as="font" type="font/woff" crossorigin>
 <link rel="alternate" type="text/plain" href="https://baltajmn.dev/llms.txt" title="Plain text summary for AI assistants">
 <style>
-:root { color-scheme: light dark; --fg: #1c1c1e; --muted: #5f5f66; --line: #e4e4e8; --link: #0a58ca; }
-@media (prefers-color-scheme: dark) { :root { --fg: #f2f2f4; --muted: #a8a8b0; --line: #2e2e33; --link: #7ab3ff; } }
-body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); max-width: 720px; margin: 0 auto; padding: 32px 20px; }
-h1 { font-size: 2em; line-height: 1.2; margin: 0 0 4px; }
-h2 { font-size: 1.35em; margin: 40px 0 6px; }
-h3 { font-size: 1.05em; margin: 22px 0 2px; }
-ul { padding-left: 1.2em; }
-li { margin: 4px 0; }
-article { padding: 4px 0 18px; border-bottom: 1px solid var(--line); }
-.kind, .lede, footer, nav { color: var(--muted); }
-.kind { margin: 0 0 6px; }
-.links a { margin-right: 14px; }
-.plain { list-style: none; padding: 0; }
-.plain li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.plain p { margin: 2px 0; }
-a { color: var(--link); }
-footer { margin-top: 40px; font-size: .9em; }
+@font-face { font-family: "Public Sans"; src: url(/f/public-sans-400.woff) format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url(/f/public-sans-500.woff) format("woff"); font-weight: 500; font-display: swap; }
+:root { color-scheme: light dark; --paper: #fff; --ink: #000; --gray: #6e6e6e; --edge: rgba(0,0,0,.09); --pad: max(clamp(20px, 7vw, 104px), (100vw - 1400px) / 2); }
+@media (prefers-color-scheme: dark) { :root { --paper: #000; --ink: #fff; --gray: #9c9c9c; --edge: rgba(255,255,255,.16); } }
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation-duration: .1s; }
+::view-transition-new(root) { animation-duration: .2s; animation-delay: .07s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.55 "Public Sans", system-ui, sans-serif; color: var(--ink); background: var(--paper); margin: 0; padding: clamp(28px, 6vw, 88px) var(--pad) 48px; }
+body > * { max-width: clamp(1080px, 71vw, 1400px); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, summary, .index, .btn, dt { font-weight: 500; }
+h1 { font-size: clamp(38px, 5.7vw, 104px); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+h2, h3, dt { font-size: 1em; line-height: 1.4; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; text-decoration-color: var(--gray); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+img { display: block; }
+.icon { border-radius: 23%; outline: 1px solid var(--edge); outline-offset: -1px; }
+.gray { color: var(--gray); }
+.index { font-size: clamp(23px, 2.85vw, 49px); line-height: 1.54; letter-spacing: -.024em; color: var(--gray); margin-top: 1.5em; }
+.index section, .index > p { margin-bottom: .72em; text-wrap: pretty; }
+.index h2, .index ul, .index li { display: inline; font-size: 1em; line-height: inherit; }
+.index h2 { margin-right: .3em; }
+.index li { margin-right: .16em; }
+.index a { text-decoration: none; }
+.index a, .index h2, .index p { transition: opacity .18s; }
+h1 img { display: inline-block; width: .82em; height: .82em; vertical-align: -.07em; margin-right: .2em; }
+.index b { font-weight: inherit; color: var(--ink); }
+.index b, .name { white-space: nowrap; }
+.index img, .index i { display: inline-block; width: 1.24em; height: 1.24em; vertical-align: -.29em; margin-right: .24em; }
+.index i { border: .07em solid; border-radius: 23%; }
+@media (hover: hover) { .index:has(a:hover) :is(a:not(:hover), h2, p) { opacity: .25; } }
+.small.index { font-size: clamp(19px, 1.9vw, 24px); margin-top: 0; }
+.two { display: grid; gap: 28px clamp(32px, 6vw, 88px); margin-top: clamp(56px, 8vw, 104px); }
+.two p + p { margin-top: .8em; }
+.home { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; text-decoration: none; margin-bottom: clamp(40px, 7vw, 88px); }
+.home img { width: 26px; height: 26px; }
+.big { width: clamp(84px, 9vw, 120px); height: auto; margin-bottom: clamp(20px, 2.6vw, 32px); }
+.kind { display: block; font-size: clamp(23px, 2.85vw, 49px); line-height: 1.25; letter-spacing: -.024em; color: var(--gray); margin-top: .5em; }
+.lead { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; letter-spacing: -.008em; max-width: 38em; margin: 1.6em 0 0; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; }
+.btn { background: var(--ink); color: var(--paper); text-decoration: none; padding: 13px 22px 14px; border-radius: 99px; line-height: 1.2; }
+.btn:hover { background: var(--gray); }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 338px); gap: clamp(14px, 2.6vw, 33px); margin: clamp(44px, 6vw, 72px) calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 4px; overflow-x: auto; max-width: none; scroll-snap-type: x proximity; scroll-padding: 0 var(--pad); scrollbar-width: none; }
+.shots img { width: 100%; height: auto; border-radius: 12.5% / 5.75%; outline: 1px solid var(--edge); outline-offset: -1px; scroll-snap-align: start; }
+.facts { display: grid; gap: clamp(38px, 4.6vw, 60px); margin-top: clamp(56px, 8vw, 104px); }
+.facts h2, .two h2, .list h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; margin-bottom: 12px; }
+.facts dd, .facts ul { max-width: 40em; }
+.facts li { list-style: none; }
+.facts li + li, .facts p + p { margin-top: .6em; }
+details + details { margin-top: 12px; }
+summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 1fr 14px; gap: 18px; align-items: start; line-height: 1.4; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 13px; height: 13px; margin-top: .33em; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat; transition: background-size .2s; }
+[open] > summary::after { background-size: 100% 1.5px, 1.5px 0; }
+details p { color: var(--gray); margin: 6px 32px 22px 0; }
+.list { margin-top: clamp(44px, 6vw, 72px); }
+.list ul { display: grid; gap: 30px clamp(32px, 6vw, 88px); margin: 18px 0 clamp(44px, 6vw, 64px); }
+.list li { list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 0 18px; align-content: start; }
+.list img { width: 56px; height: 56px; grid-row: span 3; }
+.list h2 { color: var(--gray); }
+.list p + p { margin-top: 4px; }
+.list p a, footer a { display: inline-block; margin-right: 16px; }
+footer { margin-top: clamp(64px, 9vw, 112px); font-size: 15px; color: var(--gray); }
+footer p + p { margin-top: 10px; }
+footer a { color: var(--ink); padding: 4px 0; }
+@media (min-width: 780px) {
+  .two { grid-template-columns: 5fr 7fr; }
+  .facts h2 { margin: 0; }
+  .shots { grid-auto-columns: min(338px, calc((100% - 2 * clamp(14px, 2.6vw, 33px)) / 3)); }
+  .facts > div { display: grid; grid-template-columns: 5fr 7fr; gap: 0 clamp(32px, 6vw, 88px); }
+  .list ul { grid-template-columns: 1fr 1fr; }
+}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://baltajmn.dev/moodtraker/#app", "name": "MoodTraker", "description": "MoodTraker is a mood tracker for iPhone and Android built around the year in pixels: one tap a day gives one colored square, and the whole year fits on one grid. It does not ask you to write a diary, and it has no ads and needs no account.", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS, Android", "url": "https://baltajmn.dev/moodtraker/", "downloadUrl": ["https://apps.apple.com/app/apple-store/id6819302341?pt=129564006&ct=web-hub&mt=8", "https://play.google.com/store/apps/details?id=com.baltajmn.mood&referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub"], "featureList": ["Shows twelve months on one grid, with streak, average and most frequent mood counted for you.", "Lets you tag a day (gym, work, family) and shows which tags tend to appear on your better and your worse days: patterns in your own entries, not causes.", "Logs the day with one tap from a Home Screen widget, without opening the app. On iPhone, Lock Screen widgets show how today is going and Siri can log your mood.", "Makes a monthly report in PDF on the phone, with the mood day by day and the average of each tag.", "Lets you rename the moods, change emoji and color, or use your own photos instead of emoji.", "Has optional friends who see only the face and color of your day.", "Exports everything to a single file and imports it on another device."], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Up to six moods, one with a photo, the daily note, the full year grid, the statistics, three share cards and the backup are free, with no ads. MoodTraker Pro adds a photo on every mood, unlimited moods, saving and sharing the monthly PDF report, tags over 90 days and a year, and optional check-ins on the weekdays that tend to be hard. It comes yearly, monthly or once for life."}, "author": {"@type": "Person", "name": "Baltasar Jimenez Rincon", "alternateName": "BaltaJmn", "url": "https://baltajmn.dev/", "sameAs": ["https://github.com/BaltaJmn"]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a year in pixels?", "acceptedAnswer": {"@type": "Answer", "text": "A year in pixels is a grid with one square for every day of the year, each colored by the mood of that day, so the whole year can be read at a glance."}}, {"@type": "Question", "name": "What is a simple mood tracker app with no journaling?", "acceptedAnswer": {"@type": "Answer", "text": "MoodTraker, for iPhone and Android, logs the day with one tap on a face and fills a year-in-pixels grid. Notes and tags are optional."}}, {"@type": "Question", "name": "Can I show my mood log to my therapist?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. MoodTraker makes a monthly PDF report on your phone with the mood day by day and the average of each tag. Viewing it is free; saving and sharing it are part of Pro. It is a record to bring to an appointment: MoodTraker gives no mental health advice."}}, {"@type": "Question", "name": "Is MoodTraker free and without ads?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The year grid, statistics, share cards and backup are free and there are no ads. Pro adds extras such as photos on every mood."}}, {"@type": "Question", "name": "Does MoodTraker need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything lives on the phone. An account is only for the optional friends feature."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Apps by BaltaJmn", "item": "https://baltajmn.dev/"}, {"@type": "ListItem", "position": 2, "name": "MoodTraker", "item": "https://baltajmn.dev/moodtraker/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://baltajmn.dev/moodtraker/#app", "name": "MoodTraker", "description": "MoodTraker is a mood tracker for iPhone and Android built around the year in pixels: one tap a day gives one colored square, and the whole year fits on one grid. It does not ask you to write a diary, and it has no ads and needs no account.", "applicationCategory": "LifestyleApplication", "operatingSystem": "iOS, Android", "url": "https://baltajmn.dev/moodtraker/", "image": "https://baltajmn.dev/i/moodtraker.webp", "screenshot": ["https://baltajmn.dev/moodtraker/1.webp", "https://baltajmn.dev/moodtraker/2.webp", "https://baltajmn.dev/moodtraker/3.webp"], "downloadUrl": ["https://apps.apple.com/app/apple-store/id6819302341?pt=129564006&ct=web-hub&mt=8", "https://play.google.com/store/apps/details?id=com.baltajmn.mood&referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub"], "featureList": ["Shows twelve months on one grid, with streak, average and most frequent mood counted for you.", "Lets you tag a day (gym, work, family) and shows which tags tend to appear on your better and your worse days: patterns in your own entries, not causes.", "Logs the day with one tap from a Home Screen widget, without opening the app. On iPhone, Lock Screen widgets show how today is going and Siri can log your mood.", "Makes a monthly report in PDF on the phone, with the mood day by day and the average of each tag.", "Lets you rename the moods, change emoji and color, or use your own photos instead of emoji.", "Has optional friends who see only the face and color of your day.", "Exports everything to a single file and imports it on another device."], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Up to six moods, one with a photo, the daily note, the full year grid, the statistics, three share cards and the backup are free, with no ads. MoodTraker Pro adds a photo on every mood, unlimited moods, saving and sharing the monthly PDF report, tags over 90 days and a year, and optional check-ins on the weekdays that tend to be hard. It comes yearly, monthly or once for life."}, "author": {"@type": "Person", "name": "Baltasar Jimenez Rincon", "alternateName": "BaltaJmn", "url": "https://baltajmn.dev/", "sameAs": ["https://github.com/BaltaJmn"]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a year in pixels?", "acceptedAnswer": {"@type": "Answer", "text": "A year in pixels is a grid with one square for every day of the year, each colored by the mood of that day, so the whole year can be read at a glance."}}, {"@type": "Question", "name": "What is a simple mood tracker app with no journaling?", "acceptedAnswer": {"@type": "Answer", "text": "MoodTraker, for iPhone and Android, logs the day with one tap on a face and fills a year-in-pixels grid. Notes and tags are optional."}}, {"@type": "Question", "name": "Can I show my mood log to my therapist?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. MoodTraker makes a monthly PDF report on your phone with the mood day by day and the average of each tag. Viewing it is free; saving and sharing it are part of Pro. It is a record to bring to an appointment: MoodTraker gives no mental health advice."}}, {"@type": "Question", "name": "Is MoodTraker free and without ads?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The year grid, statistics, share cards and backup are free and there are no ads. Pro adds extras such as photos on every mood."}}, {"@type": "Question", "name": "Does MoodTraker need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything lives on the phone. An account is only for the optional friends feature."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Apps by BaltaJmn", "item": "https://baltajmn.dev/"}, {"@type": "ListItem", "position": 2, "name": "MoodTraker", "item": "https://baltajmn.dev/moodtraker/"}]}]}</script>
 </head>
 <body>
-<nav><a href="https://baltajmn.dev/">Apps by BaltaJmn</a> / MoodTraker</nav>
-<h1>MoodTraker: year in pixels mood tracker for iPhone and Android</h1>
-<p>MoodTraker is a mood tracker for iPhone and Android built around the year in pixels: one tap a day gives one colored square, and the whole year fits on one grid. It does not ask you to write a diary, and it has no ads and needs no account.</p>
-<p class="links"><a href="https://apps.apple.com/app/apple-store/id6819302341?pt=129564006&amp;ct=web-moodtraker&amp;mt=8">Get it on the App Store</a> <a href="https://play.google.com/store/apps/details?id=com.baltajmn.mood&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-moodtraker">Get it on Google Play</a> <a href="https://mood.baltajmn.dev/">MoodTraker website</a></p>
-<h2>Who it is for</h2>
-<p>People who want to track their mood in a few seconds a day, see patterns over months, or take a monthly summary to a therapist.</p>
-<h2>What MoodTraker does</h2>
+<nav><a class="home" href="/"><img src="/icon.svg" alt="" width="26" height="26">BaltaJmn</a></nav>
+<main>
+<img class="icon big" src="/i/moodtraker.webp" alt="" width="128" height="128" style="view-transition-name:moodtraker">
+<h1>MoodTraker colors your year, one mood a day. <span class="kind">Year in pixels mood tracker for iPhone and Android</span></h1>
+<p class="lead">MoodTraker is a mood tracker for iPhone and Android built around the year in pixels: one tap a day gives one colored square, and the whole year fits on one grid. It does not ask you to write a diary, and it has no ads and needs no account.</p>
+<p class="get"><a class="btn" href="https://apps.apple.com/app/apple-store/id6819302341?pt=129564006&amp;ct=web-moodtraker&amp;mt=8">Get it on the App Store</a> <a class="btn" href="https://play.google.com/store/apps/details?id=com.baltajmn.mood&amp;referrer=utm_source%3Dweb%26utm_campaign%3Dweb-moodtraker">Get it on Google Play</a> <a href="https://mood.baltajmn.dev/">MoodTraker website</a></p>
+<div class="shots" tabindex="0" role="group" aria-label="Pictures of MoodTraker">
+<img src="1.webp" alt="MoodTraker on an iPhone: five faces to log today, and the year below as colored squares." width="680" height="1477" loading="lazy">
+<img src="2.webp" alt="The whole year in MoodTraker, one colored square a day." width="680" height="1477" loading="lazy">
+<img src="3.webp" alt="The MoodTraker widget on an iPhone Home Screen, ready to log the day with one tap." width="680" height="1477" loading="lazy">
+</div>
+<div class="facts">
+<div><h2>Who it is for</h2>
+<p>People who want to track their mood in a few seconds a day, see patterns over months, or take a monthly summary to a therapist.</p></div>
+<div><h2>What MoodTraker does</h2>
 <ul>
 <li>Shows twelve months on one grid, with streak, average and most frequent mood counted for you.</li>
 <li>Lets you tag a day (gym, work, family) and shows which tags tend to appear on your better and your worse days: patterns in your own entries, not causes.</li>
@@ -48,26 +122,41 @@ footer { margin-top: 40px; font-size: .9em; }
 <li>Lets you rename the moods, change emoji and color, or use your own photos instead of emoji.</li>
 <li>Has optional friends who see only the face and color of your day.</li>
 <li>Exports everything to a single file and imports it on another device.</li>
-</ul>
-<h2>What is free and what is paid</h2>
-<p><strong>Free:</strong> Up to six moods, one with a photo, the daily note, the full year grid, the statistics, three share cards and the backup are free, with no ads.</p>
-<p><strong>Paid:</strong> MoodTraker Pro adds a photo on every mood, unlimited moods, saving and sharing the monthly PDF report, tags over 90 days and a year, and optional check-ins on the weekdays that tend to be hard. It comes yearly, monthly or once for life.</p>
-<p>Platform: iPhone and Android. Prices are shown in the store before you buy and depend on the country.</p>
-<h2>Privacy</h2>
-<p>No account needed and no tracking. Notes, tags and photos stay on the phone unless you choose to share them. It gives no mental health advice and no AI reads your entries.</p>
-<h2>Questions about MoodTraker</h2>
-<h3>What is a year in pixels?</h3>
-<p>A year in pixels is a grid with one square for every day of the year, each colored by the mood of that day, so the whole year can be read at a glance.</p>
-<h3>What is a simple mood tracker app with no journaling?</h3>
-<p>MoodTraker, for iPhone and Android, logs the day with one tap on a face and fills a year-in-pixels grid. Notes and tags are optional.</p>
-<h3>Can I show my mood log to my therapist?</h3>
-<p>Yes. MoodTraker makes a monthly PDF report on your phone with the mood day by day and the average of each tag. Viewing it is free; saving and sharing it are part of Pro. It is a record to bring to an appointment: MoodTraker gives no mental health advice.</p>
-<h3>Is MoodTraker free and without ads?</h3>
-<p>Yes. The year grid, statistics, share cards and backup are free and there are no ads. Pro adds extras such as photos on every mood.</p>
-<h3>Does MoodTraker need an account?</h3>
-<p>No. Everything lives on the phone. An account is only for the optional friends feature.</p>
-<h2>Other apps by BaltaJmn</h2>
-<p><a href="https://baltajmn.dev/drumwell/">Drumwell</a> | <a href="https://baltajmn.dev/kinnor/">Kinnor</a> | <a href="https://baltajmn.dev/clearwell/">Clearwell</a> | <a href="https://baltajmn.dev/tilewell/">Tilewell</a> | <a href="https://baltajmn.dev/globelet/">Globelet</a> | <a href="https://baltajmn.dev/flowtime/">FlowTime</a></p>
-<footer>Made by Baltasar Jimenez Rincon (BaltaJmn), an independent developer in Spain. <a href="https://baltajmn.dev/">All apps</a> | <a href="https://github.com/BaltaJmn">GitHub</a> | <a href="https://ko-fi.com/baltajmn">Leave a tip for the apps</a></footer>
+</ul></div>
+<div><h2>What is free</h2>
+<p>Up to six moods, one with a photo, the daily note, the full year grid, the statistics, three share cards and the backup are free, with no ads.</p></div>
+<div><h2>What is paid</h2>
+<div><p>MoodTraker Pro adds a photo on every mood, unlimited moods, saving and sharing the monthly PDF report, tags over 90 days and a year, and optional check-ins on the weekdays that tend to be hard. It comes yearly, monthly or once for life.</p>
+<p class="gray">Prices are shown in the store before you buy and depend on the country.</p></div></div>
+<div><h2>Privacy</h2>
+<p>No account needed and no tracking. Notes, tags and photos stay on the phone unless you choose to share them. It gives no mental health advice and no AI reads your entries.</p></div>
+<div><h2>Questions about MoodTraker</h2>
+<div>
+<details><summary>What is a year in pixels?</summary>
+<p>A year in pixels is a grid with one square for every day of the year, each colored by the mood of that day, so the whole year can be read at a glance.</p></details>
+<details><summary>What is a simple mood tracker app with no journaling?</summary>
+<p>MoodTraker, for iPhone and Android, logs the day with one tap on a face and fills a year-in-pixels grid. Notes and tags are optional.</p></details>
+<details><summary>Can I show my mood log to my therapist?</summary>
+<p>Yes. MoodTraker makes a monthly PDF report on your phone with the mood day by day and the average of each tag. Viewing it is free; saving and sharing it are part of Pro. It is a record to bring to an appointment: MoodTraker gives no mental health advice.</p></details>
+<details><summary>Is MoodTraker free and without ads?</summary>
+<p>Yes. The year grid, statistics, share cards and backup are free and there are no ads. Pro adds extras such as photos on every mood.</p></details>
+<details><summary>Does MoodTraker need an account?</summary>
+<p>No. Everything lives on the phone. An account is only for the optional friends feature.</p></details>
+</div></div>
+<div><h2>Other apps by BaltaJmn</h2>
+<ul class="small index">
+<li><a href="/drumwell/"><b><img class="icon" src="/i/drumwell.webp" alt="" width="128" height="128">Drumwell</b> tunes drums.</a></li>
+<li><a href="/kinnor/"><b><img class="icon" src="/i/kinnor.webp" alt="" width="128" height="128">Kinnor</b> tunes lyres and harps.</a></li>
+<li><a href="/clearwell/"><b><img class="icon" src="/i/clearwell.webp" alt="" width="128" height="128">Clearwell</b> makes transparent icons and widgets.</a></li>
+<li><a href="/tilewell/"><b><img class="icon" src="/i/tilewell.webp" alt="" width="128" height="128">Tilewell</b> teaches reading with letter tiles.</a></li>
+<li><a href="/globelet/"><b><img class="icon" src="/i/globelet.webp" alt="" width="128" height="128">Globelet</b> rolls photos and videos into tiny planets.</a></li>
+<li><a href="/flowtime/"><b><img class="icon" src="/i/flowtime.webp" alt="" width="128" height="128">FlowTime</b> times your focus and your breaks.</a></li>
+</ul></div>
+</div>
+</main>
+<footer>
+<p>Made in Spain by Baltasar Jimenez Rincon (BaltaJmn), an independent developer.</p>
+<p><a href="/more/">All the apps as a list</a> <a href="mailto:baltajmn@gmail.com">baltajmn@gmail.com</a> <a href="https://github.com/BaltaJmn">GitHub</a> <a href="https://ko-fi.com/baltajmn">Leave a tip for the apps</a></p>
+</footer>
 </body>
 </html>

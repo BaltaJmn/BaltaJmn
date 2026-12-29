@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Builds https://baltajmn.dev/ (GitHub Pages) and the GitHub profile README from one list.
 
-Since 15-12-2026 the site is written to be quoted by AI assistants and search: the front page carries only the apps that
-sell (FEATURED: a direct answer, who it is for, questions with short answers, schema.org data), each of them has a page of
-its own (/<slug>/), the rest of the catalog lives in /more/, and /llms.txt gives the whole thing as plain text. No prices
-in the texts: they change by country and with price tests; the schema says free download with in-app purchases.
+Since 30-12-2026 the front page is one sentence per app (SAYS), with its icon inside the text: every app does one job, so it
+gets one sentence. The site is also written to be quoted by AI assistants and search: the apps that sell (FEATURED) have a
+page each (/<slug>/) with a direct answer, who it is for, what is free, questions with short answers and schema.org data;
+/more/ is every app as a list with its store links, and /llms.txt gives the whole thing as plain text. No prices in the
+texts: they change by country and with price tests; the schema says free download with in-app purchases.
 
 Only apps that are on sale go in APPS. When one is pulled, edit APPS and run `python3 build.py`. Apps waiting for their
 first approval go in PENDING: they join the page by themselves once the App Store lookup has them (the GK35 runs
-`build.py` every day and pushes only when the page changes).
+`build.py` every day and pushes only when the page changes). Every app needs its line in SAYS and its icon (assets.py).
 Store links carry the same campaign format as conCampana() in gk/control/lib.mjs:
 App Store ct=<source>-<campaign>, Google Play referrer utm_source=<source>&utm_campaign=<ct>.
 Usage: python3 build.py [--test]
 """
-import html, json, sys, urllib.parse, urllib.request
+import html, json, os, re, sys, urllib.parse, urllib.request
 from datetime import date
 
 PT = 129564006
@@ -55,7 +56,7 @@ APPS = [
      'https://regwell.baltajmn.dev/', 6833383062, None),
     ('Shushwell', 'A rhythmic shush for your baby that keeps going with the screen locked and gets louder when baby cries.',
      'https://shushwell.baltajmn.dev/', 6833074761, None),
-    ('Stepback', 'Rehearse the cosmetology, esthetics or nail tech state board practical exam with a timed proctor.',
+    ('Stepback', 'Rehearse the cosmetology, esthetics or nail tech state board practical: a proctor reads each section aloud and times it.',
      'https://stepback.baltajmn.dev/', 6836683872, None),
     ('Tilewell', 'Phonics letter tiles for teaching reading and spelling, with a voice for every sound.',
      'https://tilewell.baltajmn.dev/', 6833336538, None),
@@ -66,7 +67,7 @@ APPS = [
 APPS += [
     ('Kinnor', 'Tuner for lyres and harps that draws your instrument string by string and follows the string you pluck.',
      'https://kinnor.baltajmn.dev/', 6843479381, None),
-    ('Sweetpin', 'Couple missions on a map: date plans to complete together, with rewards.',
+    ('Sweetpin', 'Date plans for two, each one a small mission with a place on the map and a reward in hearts.',
      'https://sweetpin.baltajmn.dev/', 6844290448, None),
     ('Tiltshot', 'Camera guide that shows whoever holds the phone the pose and the angle for the photo you want.',
      'https://tiltshot.baltajmn.dev/', 6844610813, None),
@@ -94,6 +95,9 @@ FEATURED = {
         pro='Drumwell Pro adds more drums (snare, rack toms, floor toms and bass drum, with 4 to 16 lugs), saved tunings, '
             'whole kit tunings, kit intervals from a root note and named tunings (jazz, rock, funk). It is paid once or by subscription.',
         privacy='No account and it works offline. Nothing is recorded: the sound is analysed on the iPhone as you tap.',
+        shots=['Drumwell on an iPhone: a rack tom with the pitch at each of its six lugs. Lug 4 is 4.5 Hz high: loosen it.',
+               'The studio kit in Drumwell: snare, two rack toms, floor tom and bass drum, each with its note.',
+               'Drumwell showing the note of the whole drum, G sharp 2, on its target.'],
         faq=[('How do I tune a drum with an app?',
               'Tap the head about an inch in from each tension rod. A drum tuner app such as Drumwell reads the pitch at that lug and tells you which rods to tighten or loosen until every lug reads the same. Then strike the center to check the note of the whole drum.'),
              ('What is a good drum tuner app for iPhone?',
@@ -123,6 +127,9 @@ FEATURED = {
             'each key, a record of which strings drift between sessions and a reference tone for each string. It is a '
             'yearly or monthly subscription, or a single lifetime purchase.',
         privacy='What Kinnor hears stays on the iPhone. Nothing is recorded.',
+        shots=['Kinnor on an iPhone: a lyre harp drawn string by string, with string A4 a little flat and the advice to tune it up.',
+               'Kinnor asking what you are tuning: lyre, lyre harp, lap harp, lever harp or pedal harp, and how many strings.',
+               'A sweep in Kinnor: a dot under every string of a lever harp, green when it is in tune, orange or red when it is off.'],
         faq=[('How do I tune a lyre harp with my phone?',
               'Choose your instrument and its number of strings in a harp tuner app such as Kinnor, pluck the string it shows and turn the peg until the mark sits in the green band. The app moves on to the next string until all of them are green.'),
              ('Is there a tuner app made for lyre harps?',
@@ -151,6 +158,9 @@ FEATURED = {
             'date, a calendar, the battery, a countdown or your own text, installing every icon of a page without '
             'Shortcuts, a dark wallpaper that follows Dark Mode and exporting a whole page at once.',
         privacy='No account and no tracking. The pictures of your Home Screen are processed on the device and never uploaded.',
+        shots=['An iPhone Home Screen with an empty transparent widget, outlined here: the wallpaper shows through it.',
+               'An iPhone Home Screen with icons only along the left side and the bottom. The see-through icons are outlined here.',
+               'A page in Clearwell, with the spots to cut from the wallpaper marked with dashed lines.'],
         faq=[('How do I make a transparent widget on iPhone?',
               'Take a screenshot of an empty Home Screen page, open it in a transparent widget app such as Clearwell and tap the spot you want. The app cuts that piece of your wallpaper and shows it in a widget, so the spot looks empty.'),
              ('How do I leave blank spaces between icons on the iPhone Home Screen?',
@@ -181,6 +191,9 @@ FEATURED = {
             'to 8 readers and PDF reports. Tilewell Tutor, a yearly subscription, adds a clean board for screen '
             'sharing, lessons saved per student and your own word lists.',
         privacy='No ads, no account and no tracking. The boards stay on the device. Tilewell is independent and is not affiliated with any reading program.',
+        shots=['The Tilewell board: words such as ship, cake and rain built with colored letter tiles.',
+               'Vowel team tiles in Tilewell, such as ai, ee, oa and igh, in yellow and purple.',
+               'A spelling round in Tilewell: hear the word, then spell it with the tiles.'],
         faq=[('Is there a letter tile app for Orton-Gillingham style lessons?',
               'Yes. Tilewell is a phonics letter tile board for iPhone with color-coded tiles that say their sounds, arranged for structured literacy lessons: CVC words, digraphs, vowel teams, syllables and suffixes. It is independent and not affiliated with any reading program.'),
              ('What app helps teach a child with dyslexia to read?',
@@ -206,6 +219,9 @@ FEATURED = {
         free='Photos and panoramas, as planet or tunnel, saved as a 2048 px JPEG with no watermark.',
         pro='Globelet Pro is a single purchase: planet video export with sound, the turning video and GIF, lossless PNG stills at the largest size the iPhone can make, video at 2160 px and true 360 pictures with tilt.',
         privacy='Everything is made on the iPhone. Nothing is uploaded, there is no account and there are no ads.',
+        shots=['Globelet on an iPhone: a video turned into a tiny planet covered with trees.',
+               'A panorama of a meadow curled into a tiny planet in Globelet.',
+               'The tunnel shape in Globelet, with the sky in the middle.'],
         faq=[('How do I make a tiny planet photo on iPhone?',
               'Open a photo or a panorama in a tiny planet app such as Globelet. It bends the picture so the ground becomes a ball and the sky wraps around it; then you turn and resize the planet and save it.'),
              ('Can I make a tiny planet video?',
@@ -233,6 +249,9 @@ FEATURED = {
         free='All three modes, the Lock Screen session, the widget, tasks, tags, the 12 sounds, the streak, the stats, CSV export, backups and Coop are free, supported by ads.',
         pro='FlowTime Pro removes the ads and adds a weekly focus report, a heatmap of the whole year with stats by hour, mode, tag and task, a choice of six alert sounds, more sounds and themes, and no limits on tags, tasks and mixes.',
         privacy='Your sessions, tasks and stats stay on the phone. An account is optional and only needed for Coop.',
+        shots=['The FlowTime timer on an iPhone, with 18:24 left in a Pomodoro.',
+               'The Flowtime mode, 22:10 into a session: at 30 minutes of work it gives a 15 minute break.',
+               'A month of focus time in the FlowTime stats.'],
         faq=[('What is the Flowtime technique?',
               'The Flowtime technique, also called Flowmodoro, is an alternative to Pomodoro: you work with no countdown for as long as you stay focused, and the length of the break is calculated from the time you worked.'),
              ('Is there an app for the Flowtime technique (Flowmodoro)?',
@@ -260,6 +279,9 @@ FEATURED = {
         free='Up to six moods, one with a photo, the daily note, the full year grid, the statistics, three share cards and the backup are free, with no ads.',
         pro='MoodTraker Pro adds a photo on every mood, unlimited moods, saving and sharing the monthly PDF report, tags over 90 days and a year, and optional check-ins on the weekdays that tend to be hard. It comes yearly, monthly or once for life.',
         privacy='No account needed and no tracking. Notes, tags and photos stay on the phone unless you choose to share them. It gives no mental health advice and no AI reads your entries.',
+        shots=['MoodTraker on an iPhone: five faces to log today, and the year below as colored squares.',
+               'The whole year in MoodTraker, one colored square a day.',
+               'The MoodTraker widget on an iPhone Home Screen, ready to log the day with one tap.'],
         faq=[('What is a year in pixels?',
               'A year in pixels is a grid with one square for every day of the year, each colored by the mood of that day, so the whole year can be read at a glance.'),
              ('What is a simple mood tracker app with no journaling?',
@@ -276,17 +298,17 @@ FEATURED = {
 PENDING = [
     ('Evenswing', 'Listens to a pendulum clock and shows how far out of beat it is, how fast it runs and which way to turn the nut.',
      'https://evenswing.baltajmn.dev/', 6848791161, None),
-    ('Feltbar', 'Tuner for the autoharp: every string of a 36 or 37 string bed, one after another, with the way to turn each pin.',
+    ('Feltbar', 'Tuner for the autoharp: all 36 or 37 strings, one after another, and which way to turn each pin.',
      'https://feltbar.baltajmn.dev/', 6848803822, None),
     ('Bordona', 'Tuner for guitarron, vihuela, bajo sexto, requinto, cuatro and tres, each with its own strings and octaves.',
      'https://bordona.baltajmn.dev/', 6850452034, None),
     ('Pullrod', 'Tuner for the pedal steel guitar that checks every pedal and lever change of your copedent.',
      'https://pullrod.baltajmn.dev/', 6850425390, None),
-    ('Roadchart', 'Writes a song once in Nashville numbers and shows it in any key.',
+    ('Roadchart', 'Write a chart once in Nashville numbers and read it in any key.',
      'https://roadchart.baltajmn.dev/', 6850427139, None),
     ('Hogfiddle', 'Tuner for mountain and hammered dulcimers, string by string.',
      'https://hogfiddle.baltajmn.dev/', 6848779858, None),
-    ('Tumbadora', 'Practice partner for conga, bongo, timbales and clave: the salsa rhythm section, part by part.',
+    ('Tumbadora', 'Practice partner for conga, bongo, timbales and clave: the salsa percussion, part by part.',
      'https://tumbadora.baltajmn.dev/', 6850425823, None),
     ('Keywork', 'A scale a day for sax, flute, clarinet and trumpet, with the fingering drawn and an ear that follows you.',
      'https://keywork.baltajmn.dev/', 6851199328, None),
@@ -310,7 +332,7 @@ PENDING = [
      'https://yodelscape.baltajmn.dev/', 6851434518, None),
     ('Sighcraft', 'An acting party game: one line, eight ways to say it.',
      'https://sighcraft.baltajmn.dev/', 6851754452, None),
-    ('Mumblewire', 'A telephone game where every whisper goes through a worse line.',
+    ('Mumblewire', 'The telephone game, with every whisper passed on through a crackling line.',
      'https://mumblewire.baltajmn.dev/', 6851754171, None),
     ('Laddermouth', 'Everybody has a secret number and nobody may say it. Get in order.',
      'https://laddermouth.baltajmn.dev/', 6851753805, None),
@@ -331,6 +353,66 @@ PENDING = [
     ('Plyscribe', 'Reads a photographed handwritten chess scoresheet and writes a clean PGN, checking every move.',
      'https://plyscribe.baltajmn.dev/', 6833197630, None),
 ]
+# The front page: one sentence per app, in groups, best sellers first. An app shows up once it is in APPS.
+SAYS = {
+    'Music': [
+        ('Drumwell', 'tunes drums.'),
+        ('Kinnor', 'tunes lyres and harps.'),
+        ('Feltbar', 'tunes autoharps.'),
+        ('Hogfiddle', 'tunes dulcimers.'),
+        ('Bordona', 'tunes guitarrons and vihuelas.'),
+        ('Pullrod', 'tunes pedal steel guitars.'),
+        ('Humlark', 'writes down the tune you hum.'),
+        ('Roadchart', 'writes chord charts in Nashville numbers.'),
+        ('Keywork', 'gives wind players a scale a day.'),
+        ('Fuelle', 'draws scales on the button accordion.'),
+        ('Tumbadora', 'plays the salsa percussion, part by part.')],
+    'Pictures': [
+        ('Clearwell', 'makes transparent icons and widgets.'),
+        ('Globelet', 'rolls photos and videos into tiny planets.'),
+        ('Chroma', 'keeps one photo and one color a day.'),
+        ('Tiltshot', 'shows a friend how to take your picture.')],
+    'Learning': [
+        ('Tilewell', 'teaches reading with letter tiles.'),
+        ('Klarat', 'gets you ready for the Swedish citizenship test.'),
+        ('Stepback', 'rehearses the cosmetology state board practical with you.')],
+    'Every day': [
+        ('FlowTime', 'times your focus and your breaks.'),
+        ('MoodTraker', 'colors your year, one mood a day.'),
+        ('Bobbin', 'keeps your bullet journal.'),
+        ('Quilt', 'turns a year of habits into a quilt.'),
+        ('Sleeper', 'sets your alarm for the end of a sleep cycle.'),
+        ('Shushwell', 'shushes a crying baby.'),
+        ('Sweetpin', 'puts date plans on a map for two.'),
+        ('Lapmend', 'trims the workouts you forgot to stop.')],
+    'Home and hobbies': [
+        ('Evenswing', 'puts pendulum clocks back in beat.'),
+        ('Dryspell', 'finds the hours dry enough to paint.'),
+        ('Whistlepost', 'tells you which railroad milepost you are standing at.'),
+        ('Lane Judge', 'runs pinewood derby races.'),
+        ('Plyscribe', 'reads handwritten chess scoresheets.'),
+        ('Ledgerleaf', 'values your U.S. savings bonds.'),
+        ('Beamara', 'finds the spot for your projector.'),
+        ('Hawkspan', 'ranges deer and elk with the camera.')],
+    'Work': [
+        ('Regwell', "keeps the FAR/AIM, the pilot's rulebook, on your phone."),
+        ('Allocute', 'works out federal sentencing ranges.'),
+        ('Exertional', 'looks up occupations for disability hearings.'),
+        ('Test4Test', 'finds testers for new Android apps.'),
+        ('Statetally', 'counts your days in each state and country.'),
+        ('Overscale', 'fills in the federal certified payroll form.'),
+        ('Taperline', 'draws traffic control plans.'),
+        ('Gablerule', 'measures a wall from a photo.'),
+        ('Plotmoor', 'draws the site plan your permit office asks for.'),
+        ('Tablefall', 'draws event floor plans to scale.')],
+    'Party games': [
+        ('Dozebeast', 'dares you to keep quiet while it sleeps.'),
+        ('Yodelscape', 'paints with your voice.'),
+        ('Sighcraft', 'gives you one line and eight ways to say it.'),
+        ('Mumblewire', 'plays telephone over a very bad line.'),
+        ('Laddermouth', 'puts you all in order, but nobody may say their number.'),
+        ('Crooked Line', 'hides the one player who has no idea what you are all drawing.')],
+}
 APP_ADS = 'google.com, pub-1605179202100483, DIRECT, f08c47fec0942fa0\n'  # AdMob, also served by every app site with ads
 
 
@@ -363,27 +445,95 @@ def links(app, source, campaign=''):
     return out
 
 
-CSS = """:root { color-scheme: light dark; --fg: #1c1c1e; --muted: #5f5f66; --line: #e4e4e8; --link: #0a58ca; }
-@media (prefers-color-scheme: dark) { :root { --fg: #f2f2f4; --muted: #a8a8b0; --line: #2e2e33; --link: #7ab3ff; } }
-body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--fg); max-width: 720px; margin: 0 auto; padding: 32px 20px; }
-h1 { font-size: 2em; line-height: 1.2; margin: 0 0 4px; }
-h2 { font-size: 1.35em; margin: 40px 0 6px; }
-h3 { font-size: 1.05em; margin: 22px 0 2px; }
-ul { padding-left: 1.2em; }
-li { margin: 4px 0; }
-article { padding: 4px 0 18px; border-bottom: 1px solid var(--line); }
-.kind, .lede, footer, nav { color: var(--muted); }
-.kind { margin: 0 0 6px; }
-.links a { margin-right: 14px; }
-.plain { list-style: none; padding: 0; }
-.plain li { padding: 12px 0; border-bottom: 1px solid var(--line); }
-.plain p { margin: 2px 0; }
-a { color: var(--link); }
-footer { margin-top: 40px; font-size: .9em; }
+# The icons are the only color of the site; everything else is ink, one gray and one family (Public Sans, f/OFL.txt).
+CSS = """@font-face { font-family: "Public Sans"; src: url(/f/public-sans-400.woff) format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url(/f/public-sans-500.woff) format("woff"); font-weight: 500; font-display: swap; }
+:root { color-scheme: light dark; --paper: #fff; --ink: #000; --gray: #6e6e6e; --edge: rgba(0,0,0,.09); --pad: max(clamp(20px, 7vw, 104px), (100vw - 1400px) / 2); }
+@media (prefers-color-scheme: dark) { :root { --paper: #000; --ink: #fff; --gray: #9c9c9c; --edge: rgba(255,255,255,.16); } }
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation-duration: .1s; }
+::view-transition-new(root) { animation-duration: .2s; animation-delay: .07s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.55 "Public Sans", system-ui, sans-serif; color: var(--ink); background: var(--paper); margin: 0; padding: clamp(28px, 6vw, 88px) var(--pad) 48px; }
+body > * { max-width: clamp(1080px, 71vw, 1400px); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, summary, .index, .btn, dt { font-weight: 500; }
+h1 { font-size: clamp(38px, 5.7vw, 104px); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+h2, h3, dt { font-size: 1em; line-height: 1.4; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; text-decoration-color: var(--gray); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+img { display: block; }
+.icon { border-radius: 23%; outline: 1px solid var(--edge); outline-offset: -1px; }
+.gray { color: var(--gray); }
+.index { font-size: clamp(23px, 2.85vw, 49px); line-height: 1.54; letter-spacing: -.024em; color: var(--gray); margin-top: 1.5em; }
+.index section, .index > p { margin-bottom: .72em; text-wrap: pretty; }
+.index h2, .index ul, .index li { display: inline; font-size: 1em; line-height: inherit; }
+.index h2 { margin-right: .3em; }
+.index li { margin-right: .16em; }
+.index a { text-decoration: none; }
+.index a, .index h2, .index p { transition: opacity .18s; }
+h1 img { display: inline-block; width: .82em; height: .82em; vertical-align: -.07em; margin-right: .2em; }
+.index b { font-weight: inherit; color: var(--ink); }
+.index b, .name { white-space: nowrap; }
+.index img, .index i { display: inline-block; width: 1.24em; height: 1.24em; vertical-align: -.29em; margin-right: .24em; }
+.index i { border: .07em solid; border-radius: 23%; }
+@media (hover: hover) { .index:has(a:hover) :is(a:not(:hover), h2, p) { opacity: .25; } }
+.small.index { font-size: clamp(19px, 1.9vw, 24px); margin-top: 0; }
+.two { display: grid; gap: 28px clamp(32px, 6vw, 88px); margin-top: clamp(56px, 8vw, 104px); }
+.two p + p { margin-top: .8em; }
+.home { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; text-decoration: none; margin-bottom: clamp(40px, 7vw, 88px); }
+.home img { width: 26px; height: 26px; }
+.big { width: clamp(84px, 9vw, 120px); height: auto; margin-bottom: clamp(20px, 2.6vw, 32px); }
+.kind { display: block; font-size: clamp(23px, 2.85vw, 49px); line-height: 1.25; letter-spacing: -.024em; color: var(--gray); margin-top: .5em; }
+.lead { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; letter-spacing: -.008em; max-width: 38em; margin: 1.6em 0 0; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 28px; }
+.btn { background: var(--ink); color: var(--paper); text-decoration: none; padding: 13px 22px 14px; border-radius: 99px; line-height: 1.2; }
+.btn:hover { background: var(--gray); }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: min(62vw, 338px); gap: clamp(14px, 2.6vw, 33px); margin: clamp(44px, 6vw, 72px) calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 4px; overflow-x: auto; max-width: none; scroll-snap-type: x proximity; scroll-padding: 0 var(--pad); scrollbar-width: none; }
+.shots img { width: 100%; height: auto; border-radius: 12.5% / 5.75%; outline: 1px solid var(--edge); outline-offset: -1px; scroll-snap-align: start; }
+.facts { display: grid; gap: clamp(38px, 4.6vw, 60px); margin-top: clamp(56px, 8vw, 104px); }
+.facts h2, .two h2, .list h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; margin-bottom: 12px; }
+.facts dd, .facts ul { max-width: 40em; }
+.facts li { list-style: none; }
+.facts li + li, .facts p + p { margin-top: .6em; }
+details + details { margin-top: 12px; }
+summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 1fr 14px; gap: 18px; align-items: start; line-height: 1.4; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 13px; height: 13px; margin-top: .33em; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat; transition: background-size .2s; }
+[open] > summary::after { background-size: 100% 1.5px, 1.5px 0; }
+details p { color: var(--gray); margin: 6px 32px 22px 0; }
+.list { margin-top: clamp(44px, 6vw, 72px); }
+.list ul { display: grid; gap: 30px clamp(32px, 6vw, 88px); margin: 18px 0 clamp(44px, 6vw, 64px); }
+.list li { list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 0 18px; align-content: start; }
+.list img { width: 56px; height: 56px; grid-row: span 3; }
+.list h2 { color: var(--gray); }
+.list p + p { margin-top: 4px; }
+.list p a, footer a { display: inline-block; margin-right: 16px; }
+footer { margin-top: clamp(64px, 9vw, 112px); font-size: 15px; color: var(--gray); }
+footer p + p { margin-top: 10px; }
+footer a { color: var(--ink); padding: 4px 0; }
+@media (min-width: 780px) {
+  .two { grid-template-columns: 5fr 7fr; }
+  .facts h2 { margin: 0; }
+  .shots { grid-auto-columns: min(338px, calc((100% - 2 * clamp(14px, 2.6vw, 33px)) / 3)); }
+  .facts > div { display: grid; grid-template-columns: 5fr 7fr; gap: 0 clamp(32px, 6vw, 88px); }
+  .list ul { grid-template-columns: 1fr 1fr; }
+}
 """
 AUTHOR = {'@type': 'Person', 'name': 'Baltasar Jimenez Rincon', 'alternateName': 'BaltaJmn', 'url': SITE,
           'sameAs': ['https://github.com/BaltaJmn']}
 e = html.escape
+
+
+def slug(name):
+    return re.sub('[^a-z0-9]', '', name.lower())
+
+
+def says(name):
+    return next(s for group in SAYS.values() for n, s in group if n == name)
 
 
 def featured():
@@ -404,7 +554,8 @@ def software(app):
     d = FEATURED[app[0]]
     return {'@type': 'SoftwareApplication', '@id': url(app) + '#app', 'name': app[0], 'description': d['answer'],
             'applicationCategory': d['category'], 'operatingSystem': ', '.join(o for o, on in (('iOS', app[3]), ('Android', app[4])) if on),
-            'url': url(app), 'downloadUrl': [u for _, u in links(app, 'web', 'hub')[1:]], 'featureList': d['does'],
+            'url': url(app), 'image': f'{SITE}i/{slug(app[0])}.webp', 'screenshot': [f'{url(app)}{n}.webp' for n in range(1, len(d['shots']) + 1)],
+            'downloadUrl': [u for _, u in links(app, 'web', 'hub')[1:]], 'featureList': d['does'],
             'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'description': d['free'] + ' ' + d['pro']},
             'author': AUTHOR}
 
@@ -414,7 +565,8 @@ def faq_ld(pairs):
                                               for q, a in pairs]}
 
 
-def doc(title, description, canonical, body, graph):
+def doc(title, description, canonical, body, graph, card='index'):
+    every = '' if 'href="/more/"' in body or canonical.endswith('/more/') else '<a href="/more/">All the apps as a list</a> '
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=True).replace('</', '<\\/')
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -428,25 +580,49 @@ def doc(title, description, canonical, body, graph):
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{SITE}og/{card}.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preload" href="/f/public-sans-500.woff" as="font" type="font/woff" crossorigin>
 <link rel="alternate" type="text/plain" href="{SITE}llms.txt" title="Plain text summary for AI assistants">
 <style>
 {CSS}</style>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-{body}<footer>Made by Baltasar Jimenez Rincon (BaltaJmn), an independent developer in Spain. <a href="{SITE}">All apps</a> | <a href="https://github.com/BaltaJmn">GitHub</a> | <a href="{KOFI}">Leave a tip for the apps</a></footer>
+{body}<footer>
+<p>Made in Spain by Baltasar Jimenez Rincon (BaltaJmn), an independent developer.</p>
+<p>{every}<a href="mailto:baltajmn@gmail.com">baltajmn@gmail.com</a> <a href="https://github.com/BaltaJmn">GitHub</a> <a href="{KOFI}">Leave a tip for the apps</a></p>
+</footer>
 </body>
 </html>
 """
 
 
+HOME = '<nav><a class="home" href="/"><img src="/icon.svg" alt="" width="26" height="26">BaltaJmn</a></nav>\n'
+
+
+def img(name, cls='icon', lazy=True, travels=True):
+    """`travels` names the icon for the view transition: it moves to its place on the next page instead of blinking."""
+    return (f'<img class="{cls}" src="/i/{slug(name)}.webp" alt="" width="128" height="128"{" loading=lazy" if lazy else ""}'
+            + (f' style="view-transition-name:{slug(name)}"' if travels else '') + '>')
+
+
+def sentence(app, travels=True):
+    href = f"/{FEATURED[app[0]]['slug']}/" if app[0] in FEATURED else app[2]
+    return f'<li><a href="{e(href)}"><b>{img(app[0], lazy=False, travels=travels)}{e(app[0])}</b> {e(says(app[0]))}</a></li>'
+
+
 def store_links(app, campaign):
-    return ' '.join(f'<a href="{e(u)}">{e("Get it on the " + t if t == "App Store" else "Get it on " + t if t == "Google Play" else t)}</a>'
+    return ' '.join(f'<a class="btn" href="{e(u)}">{e("Get it on the App Store" if t == "App Store" else "Get it on Google Play")}</a>'
                     for t, u in links(app, 'web', campaign)[1:])
 
 
 def faq_html(pairs):
-    return ''.join(f'<h3>{e(q)}</h3>\n<p>{e(a)}</p>\n' for q, a in pairs)
+    return ''.join(f'<details><summary>{e(q)}</summary>\n<p>{e(a)}</p></details>\n' for q, a in pairs)
 
 
 def hub_faq():
@@ -454,70 +630,99 @@ def hub_faq():
     return [(FEATURED[a[0]]['faq'][1][0], FEATURED[a[0]]['faq'][1][1]) for a in featured()]
 
 
+def groups():
+    by = {a[0]: a for a in APPS}
+    return [(g, on) for g, pairs in SAYS.items() if (on := [by[n] for n, _ in pairs if n in by])]
+
+
 def page():
-    cards = ''.join(
-        f'<article id="{d["slug"]}">\n<h2><a href="{url(a)}">{e(a[0])}</a></h2>\n<p class="kind">{e(d["kind"])}</p>\n'
-        f'<p>{e(d["answer"])}</p>\n<p><strong>Best for:</strong> {e(d["who"])}</p>\n'
-        f'<p><strong>Cost:</strong> free to download. {e(d["free"])}</p>\n'
-        f'<p class="links">{store_links(a, "hub")} <a href="{url(a)}">What {e(a[0])} does, and questions</a></p>\n</article>\n'
-        for a in featured() for d in [FEATURED[a[0]]])
+    index = ''.join(f'<section>\n<h2>{e(g)}</h2>\n<ul>\n' + '\n'.join(map(sentence, apps)) + '\n</ul>\n</section>\n' for g, apps in groups())
     names = ', '.join(a[0] for a in featured())
-    body = f"""<h1>Apps by BaltaJmn</h1>
-<p class="lede">BaltaJmn is Baltasar Jimenez Rincon, an independent developer in Spain who makes small, focused apps for iPhone and Android. Each app does one job, works without an account and keeps your data on your device. This page describes the main ones: {e(names)}.</p>
-{cards}<h2>Which app for what</h2>
-{faq_html(hub_faq())}<h2>More apps</h2>
-<p>{len(APPS) - len(FEATURED)} more apps, from a bedtime calculator to pilot rules offline: <a href="{SITE}more/">the rest of the catalog</a>.</p>
-<p>Also by me: <a href="https://tftguides.net/">TFT Guides</a>, Teamfight Tactics guides with every meta comp ranked, in six languages.</p>
+    body = f"""<main>
+<h1><span class="name"><img src="/icon.svg" alt="" width="60" height="60">BaltaJmn</span> makes small apps that do one job each.</h1>
+<div class="index">
+{index}<p><b><i></i></b>The next one is on its way.</p>
+</div>
+</main>
+<div class="two">
+<div>
+<p>All of them are free to download. Most need no account, work offline and keep what you enter on your phone. <a href="/more/">See them as a list, with their store links.</a></p>
+<p>BaltaJmn also runs <a href="https://tftguides.net/">TFT Guides</a>: Teamfight Tactics guides with every meta comp ranked, in six languages.</p>
+</div>
+<section>
+<h2>Which app for what</h2>
+{faq_html(hub_faq())}</section>
+</div>
 """
     graph = [{'@type': 'WebSite', '@id': SITE + '#site', 'url': SITE, 'name': 'Apps by BaltaJmn', 'author': AUTHOR},
              {'@type': 'ItemList', 'name': 'Apps by BaltaJmn',
               'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': software(a)} for i, a in enumerate(featured())]},
              faq_ld(hub_faq())]
     return doc('Apps by BaltaJmn: drum tuner, harp tuner, transparent widgets, phonics tiles and more',
-               f'Independent iPhone and Android apps by BaltaJmn: {names}. What each one does, who it is for and what is free.',
+               f'Independent iPhone and Android apps by BaltaJmn: {names} and {len(APPS) - len(FEATURED)} more. What each one does, in one sentence.',
                SITE, body, graph)
 
 
 def app_page(app):
     d = FEATURED[app[0]]
-    others = ' | '.join(f'<a href="{url(a)}">{e(a[0])}</a>' for a in featured() if a is not app)
-    body = f"""<nav><a href="{SITE}">Apps by BaltaJmn</a> / {e(app[0])}</nav>
-<h1>{e(app[0])}: {e(d['kind'][0].lower() + d['kind'][1:])}</h1>
-<p>{e(d['answer'])}</p>
-<p class="links">{store_links(app, d['slug'])} <a href="{e(app[2])}">{e(app[0])} website</a></p>
-<h2>Who it is for</h2>
-<p>{e(d['who'])}</p>
-<h2>What {e(app[0])} does</h2>
+    shots = '\n'.join(f'<img src="{n}.webp" alt="{e(x)}" width="680" height="1477" loading="lazy">' for n, x in enumerate(d['shots'], 1))
+    does = ''.join(f'<li>{e(x)}</li>\n' for x in d['does'])
+    body = f"""{HOME}<main>
+{img(app[0], 'icon big', lazy=False)}
+<h1>{e(app[0])} {e(says(app[0]))} <span class="kind">{e(d['kind'])}</span></h1>
+<p class="lead">{e(d['answer'])}</p>
+<p class="get">{store_links(app, d['slug'])} <a href="{e(app[2])}">{e(app[0])} website</a></p>
+<div class="shots" tabindex="0" role="group" aria-label="Pictures of {e(app[0])}">
+{shots}
+</div>
+<div class="facts">
+<div><h2>Who it is for</h2>
+<p>{e(d['who'])}</p></div>
+<div><h2>What {e(app[0])} does</h2>
 <ul>
-{''.join(f'<li>{e(x)}</li>' + chr(10) for x in d['does'])}</ul>
-<h2>What is free and what is paid</h2>
-<p><strong>Free:</strong> {e(d['free'])}</p>
-<p><strong>Paid:</strong> {e(d['pro'])}</p>
-<p>Platform: {e(platforms(app))}. Prices are shown in the store before you buy and depend on the country.</p>
-<h2>Privacy</h2>
-<p>{e(d['privacy'])}</p>
-<h2>Questions about {e(app[0])}</h2>
-{faq_html(d['faq'])}<h2>Other apps by BaltaJmn</h2>
-<p>{others}</p>
+{does}</ul></div>
+<div><h2>What is free</h2>
+<p>{e(d['free'])}</p></div>
+<div><h2>What is paid</h2>
+<div><p>{e(d['pro'])}</p>
+<p class="gray">Prices are shown in the store before you buy and depend on the country.</p></div></div>
+<div><h2>Privacy</h2>
+<p>{e(d['privacy'])}</p></div>
+<div><h2>Questions about {e(app[0])}</h2>
+<div>
+{faq_html(d['faq'])}</div></div>
+<div><h2>Other apps by BaltaJmn</h2>
+<ul class="small index">
+{chr(10).join(sentence(a, travels=False) for a in featured() if a is not app)}
+</ul></div>
+</div>
+</main>
 """
     crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Apps by BaltaJmn', 'item': SITE},
         {'@type': 'ListItem', 'position': 2, 'name': app[0], 'item': url(app)}]}
-    return doc(f"{app[0]}: {d['kind']}", d['answer'][:300], url(app), body, [software(app), faq_ld(d['faq']), crumbs])
+    return doc(f"{app[0]}: {d['kind']}", d['answer'][:300], url(app), body, [software(app), faq_ld(d['faq']), crumbs], d['slug'])
 
 
 def more_page():
-    rest = [a for a in APPS if a[0] not in FEATURED]
-    rows = ''.join(f'<li><h3>{e(a[0])}</h3><p>{e(a[1])}</p><p class="links">'
-                   + ' '.join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in links(a, 'web', 'hub')) + '</p></li>\n' for a in rest)
-    body = f"""<nav><a href="{SITE}">Apps by BaltaJmn</a> / More apps</nav>
-<h1>More apps by BaltaJmn</h1>
-<p class="lede">The rest of the catalog: {len(rest)} smaller apps for iPhone and Android.</p>
-<ul class="plain">
-{rows}</ul>
+    def row(a):
+        first = [('What it does', f"/{FEATURED[a[0]]['slug']}/")] if a[0] in FEATURED else [('Website', a[2])]
+        return (f'<li>{img(a[0])}<h3>{e(a[0])}</h3><p class="gray">{e(a[1])}</p><p>'
+                + ' '.join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in first + links(a, 'web', 'hub')[1:]) + '</p></li>')
+    rows = ''.join(f'<h2>{e(g)}</h2>\n<ul>\n' + '\n'.join(map(row, apps)) + '\n</ul>\n' for g, apps in groups())
+    body = f"""{HOME}<h1>All {len(APPS)} apps, with their store links.</h1>
+<main class="list">
+{rows}</main>
 """
-    return doc('More apps by BaltaJmn', f'{len(rest)} more small apps for iPhone and Android by BaltaJmn.', SITE + 'more/', body,
-               [{'@type': 'CollectionPage', 'url': SITE + 'more/', 'name': 'More apps by BaltaJmn', 'isPartOf': {'@id': SITE + '#site'}}])
+    return doc('All the apps by BaltaJmn', f'The {len(APPS)} iPhone and Android apps by BaltaJmn, what each one does and where to get it.', SITE + 'more/', body,
+               [{'@type': 'CollectionPage', 'url': SITE + 'more/', 'name': 'All the apps by BaltaJmn', 'isPartOf': {'@id': SITE + '#site'}}])
+
+
+def lost():
+    """GitHub Pages serves 404.html for any address that does not exist."""
+    return doc('Page not found', 'There is no page at this address.', SITE, HOME + """<h1>There is no page at this address.</h1>
+<p class="lead">Every app is on <a href="/">the front page</a>, and there is <a href="/more/">a list with their store links</a>.</p>
+""", []).replace(f'<link rel="canonical" href="{SITE}">', '<meta name="robots" content="noindex">')
 
 
 def llms():
@@ -556,32 +761,40 @@ def test():
     assert play('a.b', 'web', 'hub') == 'https://play.google.com/store/apps/details?id=a.b&referrer=utm_source%3Dweb%26utm_campaign%3Dweb-hub'
     assert play('a.b', 'github').endswith('utm_source%3Dgithub%26utm_campaign%3Dgithub')
     assert len(featured()) == len(FEATURED), 'every featured app is in APPS'
+    every, said = [a[0] for a in APPS + PENDING], [n for g in SAYS.values() for n, _ in g]
+    assert sorted(every) == sorted(said), ('each app has one sentence', set(every) ^ set(said))
+    assert all(s.endswith('.') and len(s) < 64 for g in SAYS.values() for _, s in g)
+    assert all(os.path.exists(f'i/{slug(n)}.webp') for n in every), 'run assets.py'
     p, m, r, t = page(), more_page(), readme(), llms()
-    assert p.count('<article') == len(FEATURED) and '&amp;ct=web-hub&amp;mt=8' in p and 'ct=github' not in p
-    assert m.count('<li>') == len(APPS) - len(FEATURED)
+    assert p.count('<li><a ') == len(APPS) and all(f'</b> {e(says(a[0]))}</a>' in p for a in APPS)
+    assert m.count('<li>') == len(APPS) and '&amp;ct=web-hub&amp;mt=8' in m and 'ct=github' not in p + m
     assert r.count('\n- **') == len(APPS) and 'ct=web-hub' not in r
     assert 'href="https://tftguides.net/"' in p and 'tftguides.net' in r
     pages = [app_page(a) for a in featured()]
     for x in [p, m] + pages:  # the structured data parses and says what the page says
         ld = json.loads(x.split('<script type="application/ld+json">')[1].split('</script>')[0].replace('<\\/', '</'))
         assert ld['@graph']
+        names = re.findall('view-transition-name:([a-z0-9]+)', x)
+        assert len(names) == len(set(names)), 'a repeated name cancels the transition'
     for a, x in zip(featured(), pages):
         d = FEATURED[a[0]]
         assert f'ct=web-{d["slug"]}' in x and all(e(q) in x for q, _ in d['faq']) and len(d['faq']) >= 4
         assert '$' not in x and 'free trial' not in x.lower(), 'no prices, no trials: they change'
+        assert d['slug'] == slug(a[0]) and all(os.path.exists(f"{d['slug']}/{n}.webp") for n in range(1, len(d['shots']) + 1))
+        assert os.path.exists(f"og/{d['slug']}.png")
     assert t.count('\n## ') == len(FEATURED) + 1
-    assert all(ord(c) < 128 for c in p + m + r + t + ''.join(pages)), 'ASCII only'
+    assert 'noindex' in lost() and 'canonical' not in lost() and 'noindex' not in p + m + ''.join(pages)
+    assert all(ord(c) < 128 for c in p + m + r + t + lost() + ''.join(pages)), 'ASCII only'
     print('test ok')
 
 
 if __name__ == '__main__':
     if '--test' in sys.argv:
         test(); sys.exit()
-    import os
     APPS.extend(a for a in PENDING if on_sale(a[3]))
     out = {'index.html': page(), 'more/index.html': more_page(), 'llms.txt': llms(), 'README.md': readme(),
            'robots.txt': f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n', f'{KEY}.txt': KEY, 'app-ads.txt': APP_ADS,
-           'CNAME': 'baltajmn.dev\n', '.nojekyll': ''}
+           'CNAME': 'baltajmn.dev\n', '.nojekyll': '', '404.html': lost()}
     out.update({f"{FEATURED[a[0]]['slug']}/index.html": app_page(a) for a in featured()})
     urls = [SITE] + [url(a) for a in featured()] + [SITE + 'more/']
     out['sitemap.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
