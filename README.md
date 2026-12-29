@@ -4,6 +4,8 @@ Independent app developer in Spain. Small, focused apps for iPhone and Android.
 
 All apps: [baltajmn.dev](https://baltajmn.dev/)
 
+If one of the apps is useful to you, you can [leave a tip](https://ko-fi.com/baltajmn).
+
 - **FlowTime**: Pomodoro and flow timer: your break adapts to how long you worked, and you can focus with friends. [Website](https://flowtime.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6819302003?pt=129564006&ct=github&mt=8) | [Google Play](https://play.google.com/store/apps/details?id=com.baltajmn.flowtime&referrer=utm_source%3Dgithub%26utm_campaign%3Dgithub)
 - **Chroma**: Photo a day diary: one photo and one color each day, shared with friends if you want. [Website](https://color.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6819301462?pt=129564006&ct=github&mt=8) | [Google Play](https://play.google.com/store/apps/details?id=com.baltajmn.color&referrer=utm_source%3Dgithub%26utm_campaign%3Dgithub)
 - **Quilt**: Habit tracker that turns your year into a quilt, one patch a day, with streaks and friends. [Website](https://quilt.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6819302953?pt=129564006&ct=github&mt=8) | [Google Play](https://play.google.com/store/apps/details?id=com.baltajmn.habit&referrer=utm_source%3Dgithub%26utm_campaign%3Dgithub)

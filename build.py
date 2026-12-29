@@ -19,6 +19,7 @@ from datetime import date
 PT = 129564006
 KEY = 'e9b79d4f4468824f180e2a6f114d8f0c'  # IndexNow, public by design
 SITE = 'https://baltajmn.dev/'
+KOFI = 'https://ko-fi.com/baltajmn'  # tips for the apps only: Riot does not allow them for TFT Guides yet
 
 # name, one line, website, App Store id, Google Play package
 APPS = [
@@ -433,7 +434,7 @@ def doc(title, description, canonical, body, graph):
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-{body}<footer>Made by Baltasar Jimenez Rincon (BaltaJmn), an independent developer in Spain. <a href="{SITE}">All apps</a> | <a href="https://github.com/BaltaJmn">GitHub</a></footer>
+{body}<footer>Made by Baltasar Jimenez Rincon (BaltaJmn), an independent developer in Spain. <a href="{SITE}">All apps</a> | <a href="https://github.com/BaltaJmn">GitHub</a> | <a href="{KOFI}">Leave a tip for the apps</a></footer>
 </body>
 </html>
 """
@@ -541,6 +542,8 @@ def readme():
 Independent app developer in Spain. Small, focused apps for iPhone and Android.
 
 All apps: [baltajmn.dev]({SITE})
+
+If one of the apps is useful to you, you can [leave a tip]({KOFI}).
 
 {rows}
 
