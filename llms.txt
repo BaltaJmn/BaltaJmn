@@ -161,6 +161,11 @@ MoodTraker is a mood tracker for iPhone and Android built around the year in pix
 - [Whistlepost](https://whistlepost.baltajmn.dev/): Tells you the railroad, subdivision and milepost where you stand, and the nearest crossing.
 - [Sweetpin](https://sweetpin.baltajmn.dev/): Couple missions on a map: date plans to complete together, with rewards.
 - [Tiltshot](https://tiltshot.baltajmn.dev/): Camera guide that shows whoever holds the phone the pose and the angle for the photo you want.
+- [Evenswing](https://evenswing.baltajmn.dev/): Listens to a pendulum clock and shows how far out of beat it is, how fast it runs and which way to turn the nut.
+- [Feltbar](https://feltbar.baltajmn.dev/): Tuner for the autoharp: every string of a 36 or 37 string bed, one after another, with the way to turn each pin.
+- [Bordona](https://bordona.baltajmn.dev/): Tuner for guitarron, vihuela, bajo sexto, requinto, cuatro and tres, each with its own strings and octaves.
+- [Pullrod](https://pullrod.baltajmn.dev/): Tuner for the pedal steel guitar that checks every pedal and lever change of your copedent.
+- [Roadchart](https://roadchart.baltajmn.dev/): Writes a song once in Nashville numbers and shows it in any key.
 - [Dryspell](https://dryspell.baltajmn.dev/): Reads the hourly forecast against the limits of your paint, stain, concrete or sealer and shows the hours that work.
 - [Exertional](https://exertional.baltajmn.dev/): The Dictionary of Occupational Titles and the Medical-Vocational Guidelines, for Social Security disability hearings.
 - [Humlark](https://humlark.baltajmn.dev/): Writes the melody you hum, sing or whistle as sheet music, with PDF, MIDI and MusicXML export.
