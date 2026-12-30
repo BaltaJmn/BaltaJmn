@@ -647,7 +647,7 @@ def page():
 <div class="two">
 <div>
 <p>All of them are free to download. Most need no account, work offline and keep what you enter on your phone. <a href="/more/">See them as a list, with their store links.</a></p>
-<p>BaltaJmn also runs <a href="https://tftguides.net/">TFT Guides</a>: Teamfight Tactics guides with every meta comp ranked, in six languages.</p>
+<p>BaltaJmn also runs <a href="https://tftguides.net/">TFT Guides</a>: Teamfight Tactics guides with every meta comp ranked, in six languages. And <a href="https://deckguides.app/">Deck Guides</a>: unofficial Clash Royale counters and decks, from real battles, in Spanish.</p>
 </div>
 <section>
 <h2>Which app for what</h2>
@@ -752,7 +752,7 @@ If one of the apps is useful to you, you can [leave a tip]({KOFI}).
 
 {rows}
 
-Also by me: [TFT Guides](https://tftguides.net/), Teamfight Tactics comp guides in six languages.
+Also by me: [TFT Guides](https://tftguides.net/), Teamfight Tactics comp guides in six languages, and [Deck Guides](https://deckguides.app/), unofficial Clash Royale counters and decks from real battles, in Spanish.
 """
 
 
@@ -769,7 +769,7 @@ def test():
     assert p.count('<li><a ') == len(APPS) and all(f'</b> {e(says(a[0]))}</a>' in p for a in APPS)
     assert m.count('<li>') == len(APPS) and '&amp;ct=web-hub&amp;mt=8' in m and 'ct=github' not in p + m
     assert r.count('\n- **') == len(APPS) and 'ct=web-hub' not in r
-    assert 'href="https://tftguides.net/"' in p and 'tftguides.net' in r
+    assert all(f'href="https://{d}/"' in p and f'https://{d}/' in r for d in ('tftguides.net', 'deckguides.app'))
     pages = [app_page(a) for a in featured()]
     for x in [p, m] + pages:  # the structured data parses and says what the page says
         ld = json.loads(x.split('<script type="application/ld+json">')[1].split('</script>')[0].replace('<\\/', '</'))

@@ -39,4 +39,4 @@ If one of the apps is useful to you, you can [leave a tip](https://ko-fi.com/bal
 - **Ledgerleaf**: Values your U.S. savings bonds and shows which ones stopped earning. Series EE, I and E. [Website](https://ledgerleaf.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6833053468?pt=129564006&ct=github&mt=8)
 - **Plyscribe**: Reads a photographed handwritten chess scoresheet and writes a clean PGN, checking every move. [Website](https://plyscribe.baltajmn.dev/) | [App Store](https://apps.apple.com/app/apple-store/id6833197630?pt=129564006&ct=github&mt=8)
 
-Also by me: [TFT Guides](https://tftguides.net/), Teamfight Tactics comp guides in six languages.
+Also by me: [TFT Guides](https://tftguides.net/), Teamfight Tactics comp guides in six languages, and [Deck Guides](https://deckguides.app/), unofficial Clash Royale counters and decks from real battles, in Spanish.
