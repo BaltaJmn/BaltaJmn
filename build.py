@@ -296,6 +296,8 @@ FEATURED = {
 
 # Waiting for their first App Store approval (24-11-2026). Same fields as APPS.
 PENDING = [
+    ('Noventa', 'A 90-day challenge to get fit, in Spanish: one task a day, at home or at the gym, and the apps that distract you stay closed until it is done.',
+     'https://noventa.baltajmn.dev/', 6854232921, None),
     ('Evenswing', 'Listens to a pendulum clock and shows how far out of beat it is, how fast it runs and which way to turn the nut.',
      'https://evenswing.baltajmn.dev/', 6848791161, None),
     ('Feltbar', 'Tuner for the autoharp: all 36 or 37 strings, one after another, and which way to turn each pin.',
@@ -381,6 +383,7 @@ SAYS = {
         ('MoodTraker', 'colors your year, one mood a day.'),
         ('Bobbin', 'keeps your bullet journal.'),
         ('Quilt', 'turns a year of habits into a quilt.'),
+        ('Noventa', 'gets you fit in 90 days, in Spanish.'),
         ('Sleeper', 'sets your alarm for the end of a sleep cycle.'),
         ('Shushwell', 'shushes a crying baby.'),
         ('Sweetpin', 'puts date plans on a map for two.'),

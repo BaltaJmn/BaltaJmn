@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPOS = os.path.dirname(HERE)
 ICONS = '/Assets.xcassets/AppIcon.appiconset'
 # Where the Xcode project is, for the apps whose folder is not <Name>/<Name>
-FOLDER = {'FlowTime': 'FlowTime-Pomodoro/iosApp/iosApp', 'Chroma': 'color/iosApp/iosApp', 'Quilt': 'HabitTracker/iosApp/iosApp',
+FOLDER = {'Noventa': 'Noventa/App', 'FlowTime': 'FlowTime-Pomodoro/iosApp/iosApp', 'Chroma': 'color/iosApp/iosApp', 'Quilt': 'HabitTracker/iosApp/iosApp',
           'MoodTraker': 'MoodTraker/iosApp/iosApp', 'Sleeper': 'Sleeper/iosApp/iosApp', 'Bobbin': 'bullet/iosApp/iosApp',
           'Lane Judge': 'LaneJudge/LaneJudge', 'Crooked Line': 'CrookedLine/CrookedLine', 'Hawkspan': 'Yardwell/Yardwell',
           'Humlark': 'Humwell/Humwell', 'Ledgerleaf': 'Bondwell/Bondwell'}
